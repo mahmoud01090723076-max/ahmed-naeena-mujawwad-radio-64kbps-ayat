@@ -59,3 +59,38 @@ Per-file blob SHAs are the blobs of each commit's tree. Tips are the first 8 cha
   same speech window (Pearson 0.971, identical rms).
 - Strict straddle test: NOT RUN for 011-017. There is no onset table for those parts and the
   transcripts cover only p078-p085. Recorded as not run, never as a pass.
+
+## Lane note (appended 2026-12-10)
+This manifest began with surahs 010-020. Later lanes are appended below as they complete; the
+tables above stay as they were written.
+
+## 030-033 re-cut pass (2026-12-10, مجود, both editions)
+| surah | files | seconds (sum gate) | 128k tip | 64k tip |
+|---|---|---|---|---|
+| 030 Ar-Rum | 61 | 2762.1200 (delta 0.000000) | dbf0984 | 55cdfd6 |
+| 031 Luqman | 35 | 1748.7200 (delta 0.000000) | f22d884 | e39bba7 |
+| 032 As-Sajdah | 31 | 1264.3050 (delta 0.000000) | 663b3cf | f96eacf |
+| 033 Al-Ahzab | 74 | 4317.085 (named exception, below) | f589af7 | e0db332 |
+
+Cut rule: -c copy, frame offset by start_time plus half a frame at the head and minus half a frame
+at the tail; total frames against the master expected zero. Lead-in buckets (<=0.05 / <=0.20 /
+<=0.50 / >0.50 s) measured on the published files: 030 46/12/1/2 median 0.01; 031 24/9/0/2 median
+0.02; 032 23/6/0/2 median 0.02; 033 47/22/2/3 median 0.02. The 000 preludes and the first file of
+each later part (boundary heads) sit in the >0.50 bucket and are not defects.
+
+## Exceptions carried (030-033)
+- 033 sum gate: 4321.595 -> 4317.085, minus 4.510 s. Composition: 6.050 s of p111 head silence lost
+  at the 33:48 seam, less 1.540 s of old-take tail silence gained on the 033047 join. Recorded as a
+  named exception to the sum gate, not as a passing gate.
+- 033047: rebuilt at 20.660 s (1.148 s splice block + take to 18.040 + 1.540 s of the old 033048
+  head). Its head was left untouched; the 0.00 lead on the splice block is deliberate and was not
+  recomputed from a silence measurement.
+- 033073: published 2026-12-09 short at tail (the take stops on المؤمنين والمؤمنات, missing
+  وكان الله غفورا رحيمًا). Replaced 2026-12-10 with the complete take from the earlier repository
+  (ahmed-naeenaa-mujawwad/033073.mp3, 39.21 s, 16 kHz source), read end to end: opens on ليعذب
+  (the first word of 33:73) and closes on رحيمًا, no صدق الله formula, no extra words. One constant
+  gain, -10.15 dB, to sit with its neighbours (source -15.67 LUFS -> -26.27 LUFS; 033071 -26.21,
+  033072 -26.31); no compression, no limiting, no dynamic normalisation. The 128k was re-encoded
+  from the source at 44.1 kHz stereo (the source is 16 kHz); the 64k was re-encoded from the new
+  128k. Decoded samples 1,729,199 in both editions; Info/LAME header kept. Old blobs 128k
+  3e10e646, 64k 4a6441dd; new blobs 128k c4890159, 64k 819333d1.
