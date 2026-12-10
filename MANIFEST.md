@@ -829,3 +829,69 @@ file. The whole 9.46 s reads the complete ayah in one pass.
 No file was cut, re-encoded or touched in this pass. With these five, every row of the 25-row seam list has an
 answer: seven were re-cut in batch 1, one more (085015|085016) in the section above, twelve closed as not
 defects, and these five closed the same way.
+
+### 050011 | 050012: a boundary dropped into an intra-ayah pause (2026-12-10, both editions)
+
+This is not a lost phrase and not a repeat. The boundary between the two files was placed in a pause that sits
+inside 50:11, as if the ayah had ended at ميتا, and the rest of the ayah went to the next file.
+
+What the two files hold, measured at 1 ms blocks on the published 128k decode (local speech median -15 dB,
+floor -60 dB; 050011 median -32.16, threshold -47.16; 050012 median -31.01, threshold -46.01):
+
+    050011   1.574 -  7.775  first voiced run
+            11.192 - 19.659  second voiced run, ends on ميتا
+            19.659 - 22.205  2.546 s of silence, then the file ends
+    050012    0.000 -  2.293  silence
+             2.293 -  8.417  كذلك الخروج, 50:11's last two words
+             8.417 - 12.917  4.500 s of silence
+            12.917 - 27.178  50:12 complete, ends on ثمود
+            27.178 - 28.840  trailing silence
+
+Two voiced runs in 050011, with a 3.4 s pause between them at 7.775-11.192, which is why a file of 22.2 s
+holds an ayah that still ends two words short: the reciter's long internal pause before رزقا للعباد sits
+inside the file, and the pause he took after ميتا looks the same.
+
+The published boundary was already at the midpoint of the ميتا to كذلك pause: 2.546 s of silence at the end of
+050011 against 2.293 s at the head of 050012, a 4.839 s pause split within a quarter second of its middle. That
+is this tree's own placement, correctly applied to the wrong pause. It also settles the two questions that
+mattered: nothing was lost from the master's reading, because the pair is contiguous across that boundary and
+the phrase appears once in the two files, not twice; and the reciter did not repeat it, because a repeat would
+put the phrase in both files. Correlations agree that the head of 050012 is not a copy of anything in 050011:
+best r 0.28 in either direction, no peak.
+
+Caveat on that: it is inferred, not proved against the source. There is no part-to-surah map for سورة ق in this
+repository and the part decodes here cover surahs 74 to 102 only. The inference rests on the mid-pause split
+and on there being no recorded deletion for 050. If a part for سورة ق is ever decoded, prove it then and record
+that it was inferred until that day.
+
+The cut: the pause to use is الخروج to 50:12, 8.417 to 12.917, midpoint 10.667000 s. The MPEG frame grid in this
+file's decoded timeline is offset by the 576-sample encoder delay, so a frame boundary falls at decoded samples
+congruent to 576 modulo 1,152, and 470,016 is not one of them. The nearest boundaries are 469,440 (22.1 ms
+before the midpoint) and 470,592 (4.0 ms after it). The cut is 470,592 samples = 10.671020 s, frame 409 of
+050012, 2.246 s after الخروج's last voiced frame and 2.246 s before 50:12's onset, at -72.9 dB.
+
+That lead of 2.246 s is half of a 4.5 s pause. It sits just under the band that holds most files in this tree
+only because those files sit in pauses near 7.5 s, whose half is 3.7 s; the rule gives this lead, taste did not.
+
+Result, both editions, sample exact:
+
+    050011   979,247 + 470,592 = 1,449,839 samples = 32.876168 s  (was 22.205147 s)
+    050012  1,271,855 - 470,592 = 801,263 samples = 18.169229 s  (was 28.840249 s)
+    pair sum 2,251,102 samples = 51.045397 s, unchanged
+
+Both editions are frame splices, not re-encodes. 050011 keeps its 852 frames byte for byte and takes 050012's
+frames 0 to 408, 1,261 frames with delay 576 and padding 2,257, so it decodes to exactly 1,449,839 samples.
+050012 keeps its frames 409 to 1105, 697 frames, delay 0 because its priming frame went to 050011, and its own
+padding 1,681, so it decodes to exactly 801,263. Verified: 050011's first 979,247 samples are bit-identical to
+the old file, and the appended block carries 050012's audio from its first sample at offset 2,257, matching for
+468,335 samples.
+
+Artifacts of the splice, stated as on 044: the join inserts 2,257 samples, 51 ms, of encoder flush and priming
+between ميتا and كذلك, both near-silence inside a 4.8 s pause; the last 2,257 samples of 050012's head, which
+are silence, are trimmed so the pair sum stays exact; and the new 050012's first 1,774 samples (128k) and 644
+samples (64k) differ from the old audio by at most 23 and 22 of 32,768, because its first frame now decodes
+without the previous frames' bit reservoir. That region is room tone at -73 dB.
+
+Reads on the published result: 050011 ends on كذلك الخروج in both editions, so 50:11 is complete through
+الخروج; 050012 opens on كذبت قبلهم قوم نوح and its whole 18.169229 s reads كذبت قبلهم قوم نوح وأصحاب الرس وثمود,
+so 50:12 is whole and ends on ثمود.
