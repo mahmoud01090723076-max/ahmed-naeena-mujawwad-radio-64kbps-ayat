@@ -225,3 +225,35 @@ acct.json, measured on the published files, not on any cut output. A reader who 
 pins in those scripts will not find them because none were ever there. The two builders that do
 hold literal pins name their فقرة and shipped commits inside the file: b9.py (009021, 009022) and
 rc189.py (007189, with the two pin samples 1004399 and 5319883).
+
+## 097003 repaired: second basmala removed, repeat kept (2026-12-10, both editions)
+Defect: 097003 carried a full restart of سورة القدر, a second basmala at 13.93-21.32 s followed by
+a repeat of ayat 1-3. Owner ruling: the repeat stays, because a repeat belongs at the end of the
+last ayah of its run; the basmala comes out, because a basmala appears only in a 000 file.
+
+Read map of the published (defective) file, identical in both editions, threshold -55 dBFS on the
+10 ms envelope:
+  2.14- 8.84   ليلة القدر خير من ألف شهر      (ayah 3)
+  13.93-21.32  بسم الله الرحمن الرحيم          (the block removed)
+  24.27-24.76  breath before the repeat
+  25.61-46.76  إنّا أنزلناه في ليلة القدر, then وما أدراك ما ليلة القدر
+  52.15-59.19  ليلة القدر خير من ألف شهر       (ayah 3 again)
+  59.19-61.64  trailing silence
+
+The cut: samples 605448 to 948911 of the 44.1 kHz decode were removed, that is 13.7290 to 21.5173 s,
+snapped to zero crossings and placed 0.20 s inside the silence on each side of the basmala block, so
+neither the basmala nor the neighbouring words are clipped and the join sits in silence.
+
+Arithmetic, measured on the bytes and not on a nominal block: old decode 2,718,324 samples =
+61.640000 s; new decode 2,374,861 samples = 53.851723 s; removed 343,463 samples = 7.788277 s, which
+is exactly 61.640000 - 53.851723. The 128k edition carried the gate: both editions are built from
+the same cut of the 128k decode, 2,063 frames each, 44.1 kHz stereo, 128000 and 64000 bps.
+
+Nothing from the recitation was removed. The repeat of ayat 1, 2 and 3 survives in order after the
+join and the file still ends on ليلة القدر خير من ألف شهر. Reads on the published file, both
+editions: 0-18 s ليلة القدر خير من ألف شهر; 16-34 s إنّا أنزلناه في ليلة القدر وما أدراك; 34-53.9 s
+ما ليلة القدر خير من ألف شهر. No basmala remains in the file.
+
+An earlier lane's numbers for this file (61.640 -> 54.377959 s, removed span 7.562 s) are not
+reproduced here and are not used: that span did not equal that duration difference. The numbers
+above are the ones the bytes produce.
