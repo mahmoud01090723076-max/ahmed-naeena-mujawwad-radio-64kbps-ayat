@@ -454,3 +454,71 @@ Read whole, one continuous read per file, faster-whisper small, Arabic:
 Tiling: 080015 untouched, 5.695760 s, still ends at 1750.935. The removed audio was the formula and a basmala
 only, so no ayah loses its only home: 80:16 keeps 080016 and 80:17 keeps 080017. Both editions 44.1 kHz stereo,
 128000 and 64000 bps, from the same cut.
+
+## Correction: 076/077/094 seams — the next ayah's attack was published at the end of the earlier file (2026-12-10, both editions)
+
+Defect: on each pair below the boundary sat late in the pause, so the next ayah's opening attack (and on
+five of them a whole short word with it) was published at the end of the earlier file, and the later file
+opened mid-word. The audio is contiguous and nothing is missing; trimming the earlier tail alone would
+have deleted that sound, so BOTH files of each pair moved.
+
+Method: both files of each pair re-cut from the part's own single decode (44.1 kHz stereo, HLS playlist
+fetched with ffmpeg and decoded once, every number from that one array, no -ss windows), gain 0.950 as the
+rest of the tree. The seam is the midpoint of the part's own pause, measured at the relative threshold
+(15 dB below the local speech median, floor -60 dB) with the silence run taken to its unclipped extent.
+
+Finding recorded for the next lane that measures boundaries: the seam table's gaps were measured on the
+published files, where an ayah's decaying tail counts as speech for up to 1.8 s after the part's own pause
+has begun. The pause END agreed with the table's next_onset within 20 ms on every pair, so the onsets were
+right and the pause STARTS were wrong. Measuring on the part moved the seam 2.3-5.3 s earlier on five of
+the seven pairs and left two (076012, 094005) within 6 ms of the table.
+
+| file | old span (part s) | new span (part s) | old dur | new dur |
+|---|---|---|---|---|
+| 076012 | 291.360000-313.140000 | 291.360000-312.901565 | 21.779091 | 21.541565 |
+| 076013 | 313.140000-332.160000 | 312.901565-332.160000 | 19.020000 | 19.258435 |
+| 076016 | 389.960000-411.120249 | 389.960000-406.471474 | 21.159569 | 16.511474 |
+| 076017 | 411.120249-428.950000 | 406.471474-428.950000 | 17.830000 | 22.478526 |
+| 076018 | 428.950000-452.880000 | 428.950000-447.113492 | 23.929093 | 18.163492 |
+| 076019 | 452.880000-474.920000 | 447.113492-474.920000 | 22.040000 | 27.806508 |
+| 076027 | 697.950000-731.860000 | 697.950000-729.019524 | 33.909773 | 31.069524 |
+| 076028 | 731.860000-762.000000 | 729.019524-758.609274 | 30.139546 | 29.589751 |
+| 076029 | 762.000000-794.820000 | 758.609274-794.820000 | 32.820000 | 36.210726 |
+| 077013 | 1052.250000-1060.500000 | 1052.250000-1057.784694 | 8.249433 | 5.534694 |
+| 077014 | 1060.500000-1072.175011 | 1057.784694-1072.175011 | 11.674558 | 14.390317 |
+| 094005 | 1287.440000-1294.851020 | 1287.440000-1294.335057 | 7.411020 | 6.895057 |
+| 094006 | 1294.851020-1304.075011 | 1294.335057-1304.075011 | 9.224014 | 9.739955 |
+
+Parts: p155 (audioRef 11545011, 1711.4454 s) for the 076/077 rows, p159 (audioRef 11545358, 1762.7947 s)
+for 094005|094006. Every file was located in its part by whole-file correlation at r >= 0.9999 before it
+was cut, and the measured gain was 0.94994-0.95009 on every file, i.e. 0.950.
+
+Gates:
+- Pair sum unchanged to the sample on all five single pairs and on the 076027|076028|076029 chain (a chain
+  cannot hold two pair sums and a fixed middle length at once, so the chain's sum is the one that holds:
+  4,271,967 samples before and after; the middle file gives up 24,266 samples to its neighbours).
+  076012|076013 1,799,280; 076016|076017 1,719,470; 076018|076019 2,027,277; 077013|077014 878,693;
+  094005|094006 733,605; 076027+076028+076029 4,271,967. All unchanged.
+- Every written file decodes to exactly its cut length in both editions (44100 Hz, 2 channels, 128000 and
+  64000 bps, LAME header kept), e.g. 076012 949,983 and 076017 991,314 samples in both.
+- Heads and tails measured on the written files, both editions, at the relative threshold: identical to
+  1 ms between the editions (076017 head 4.340, 076019 head 5.453, 076028 head 2.669, 077014 head 2.534,
+  094006 head 0.165).
+- Nothing outside these thirteen files was touched.
+
+Head note, recorded rather than gated: this tree has no head standard, and the midpoint rule gives the later
+file half the pause, so 094006 opens with 0.165 s of lead because its pause is 324 ms. 076013 gets 0.205 s.
+The four files whose heads did not move (076012, 076016, 077013, 094005) keep the 0.00-2.08 s heads they
+were published with. A 200 ms head gate cannot hold on a pair whose pause is under 0.40 s, and it is not
+applied here.
+
+## Note: 076023 and 076029 are the sheikh's repeats, not defects (2026-12-10)
+
+Recorded so that a later audit does not re-open them. 076023 recites its ayah twice with about 4.5 s of
+silence between the two passes. 076029 holds 76:29 once with a long internal pause and then repeats its
+second half at the end. The rule in this tree is that nothing from the recitation is removed and a repeat
+sits at the end of the last ayah of its run, which both satisfy. No audio was touched by this note.
+
+076029 did move in the correction above, but only its head: the seam before it moved to the midpoint of its
+pause so the file opens on its own ayah. Its own audio, its internal pause and its closing repeat are
+untouched.
