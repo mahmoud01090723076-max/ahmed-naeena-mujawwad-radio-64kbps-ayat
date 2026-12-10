@@ -729,3 +729,69 @@ the file could not be repaired by cutting. The whole-file read was returning the
 sits in the middle of the file, not because the file was one; read in windows, the file's own 77:5 is at the
 head, complete and correct. The part correlation still fails, and the source of that head is still
 unidentified, but the ayah the file is named for is present, so the repair is a cut at the seam.
+
+### 044017 | 044018: the seam sat one ayah-word early, moved to the mid-pause (2026-12-10, both editions)
+
+The published pair was split inside 44:17's last words. 044017 was 17.265011 s, 761,387 samples, and stopped
+at full speech level on رسول, so 44:17 was short its كريم. 044018 was 39.295011 s, 1,732,910 samples, and opened
+with a repeat of رسول كريم before it reached 44:18.
+
+Measured on the published bytes, both editions identical, at 1 ms blocks on the file's own decode (speech
+median -28.01 dB, threshold -43.01 dB, floor -60 dB):
+
+    044017   0.000 -  4.410  room tone, then one continuous speech run 4.950 - 17.260 that stops mid-utterance
+    044018   0.000 -  4.980  رسول كريم, the repeat
+             4.980 - 12.190  pause
+            12.190 - 22.320  أن أدوا إلي عباد الله, 44:18 first clause
+            22.320 - 27.410  pause
+            27.410 - 35.780  إني لكم رسول أمين, 44:18 second clause
+            35.780 - 39.295  trailing silence
+
+So the 39.295 s is not a late cut and holds no later ayah: 44:18 is complete inside it, 44:19 is complete in
+044019, and 15.8 s of the file is silence. A repeat stays, so the repeat was not removed; it moved back to the
+file that owns its ayah.
+
+The head is new audio, not a copy of 044017's tail. Best correlation of 044017's last words against 044018's
+opening, and back again, at five template lengths each: r 0.14 to 0.34, with no peak. The two رسول are two
+different recitations of the same word, so nothing could be joined by matching audio and the boundary had to be
+moved by measurement.
+
+Cut point. The pause runs from the last voiced frame at 4.980 s to the onset of أن أدوا at 12.190 s, and the
+tree places a seam at the midpoint of its pause, which here is 8.585 s. The tree's own lead distribution,
+measured on 212 files sampled every thirtieth file across the tree (first sample to first speech, same
+threshold): p10 0.070 s, p25 2.627, p50 3.730, p75 4.793, p90 6.093, mean 3.580, with 11.3% at or under 0.10 s
+(the wasl pairs) and 58.5% between 2.50 and 5.00 s. So this tree does not use a small fixed lead, and it does
+not use the 1.000 s rule of the عبد الباسط tree; its lead is half the pause it sits in. The midpoint here gives
+a lead of 3.478 s, inside the dominant band and close to the median.
+
+Placed on the MPEG frame grid, 1,152 samples, nearest the midpoint: decoded sample 384,192 = 8.711837 s of
+044018, which is frame 334 of that file. That is 3.478 s before the onset of أن أدوا and 3.732 s after the last
+voiced frame of the repeat.
+
+Result, both editions, sample exact:
+
+    044017  761,387 + 384,192 = 1,145,579 samples = 25.976848 s   (was 17.265011 s)
+    044018  1,732,910 - 384,192 = 1,348,718 samples = 30.583175 s (was 39.295011 s)
+    pair sum 2,494,297 samples = 56.560023 s, unchanged
+
+Both editions are frame splices, not re-encodes. 044017 keeps all 662 of its own MPEG frames byte for byte and
+takes 044018's frames 0 to 333 after them, with the Xing/Info frame rewritten: 996 frames, delay 576, padding
+1,237, so it decodes to exactly 1,145,579 samples. 044018 keeps its own frames 334 to 1505, 1,172 frames, with
+delay 0 because the priming frame went to 044017, and its own padding 1,426, so it decodes to exactly
+1,348,718. Decoded and compared: 044017's first 761,387 samples are bit-identical to the old 044017, and the
+appended block carries the old 044018 audio from its first sample, aligned at offset 1,237, matching for
+382,955 samples.
+
+Two artifacts of splicing, both stated rather than hidden. The join inserts 1,237 samples, 28 ms, of encoder
+flush and priming between 044017's last word and the repeat's رسول; they sit in the pause and are near-silence.
+And the last 1,237 samples of 044018's head, which are silence, are trimmed so the pair sum stays exact, which
+leaves a 28 ms hole in a 7 s pause. The new 044018's first 1,960 samples (128k) and 3,631 samples (64k) differ
+from the old file's audio by up to -47 dBFS peak because its first frame now decodes without the previous
+frames' bit reservoir; that region is room tone at -52 dB RMS.
+
+Reads on the published result. 044017 now ends on رسول كريم, كريم being its last word at 19.4-22.6 s, and
+nothing follows it but silence to 25.976848. 044018 opens on أن أدوا إلي عباد at 3.478 s and still ends on
+أمين. 044019 untouched.
+
+No word was removed from the recitation: the repeat of رسول كريم moved from the head of 044018 to the tail of
+044017, which is where this tree puts a repeat of a run.
