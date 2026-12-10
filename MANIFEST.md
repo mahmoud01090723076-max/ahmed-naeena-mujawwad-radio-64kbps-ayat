@@ -343,3 +343,44 @@ master has it. Nothing was trimmed, nothing padded, no other file touched.
 Reads on the published files: 033070 opens on يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا and
 ends on سديدا, with the reciter's own repeat of 33:70 intact; 033071 opens on يصلح لكم أعمالكم
 ويغفر لكم ذنوبكم and closes on فوزا عظيما. Commits: 128k e4195b2, 64k c25ab35.
+
+## Correction: 078024|078025 seam moved from the head of ayah 24 to إلا (2026-12-10, both editions)
+
+Defect: 078025 opened a whole ayah early. Its head carried a second rendition of 78:24
+(لا يذوقون فيها بردا ولا شرابا) and ran wasl into its own ayah 25, so ayah 24 had two homes and
+078025 began on the wrong ayah.
+
+Master: p156, audioRef 11545360, 1765.162667 s, read as one continuous stream over 370-460 s.
+Ayah 23 closes on أحقابا; ayah 24 runs 394.1-408.7; a pause to 421.5; then the sheikh's repeat of
+ayah 24, 421.5-431.6, running straight into إلا at 431.78; حميما وغساقا to 438.6; ayah 26 from
+438.6. The old seam at master 414.350000 (sample 18272835) sat inside that pause, before the
+repeat, which is how a duplicate of ayah 24 came to sit at 078025's head.
+
+New seam: master sample 19040882 = 431.766032 s. The two words are joined with no silence. The
+only dip between them is 431.755646-431.777596 (22 ms below -45 dB on the 4 ms envelope, 54 ms
+below -40 dB, minimum -49.1 dB at 431.7590), the hamza closure at the head of إلا. The cut is that
+dip's midpoint, 431.766621, snapped to the nearest zero crossing: -26 samples (-0.59 ms). The
+repeat of ayah 24 stays, per the owner's rule, at the tail of 078024.
+
+Both editions are built from the same cuts of the 44.1 kHz decode; the pair's master span is
+393.735011-439.064989 s.
+
+| file | span in p156 | frames | duration |
+|---|---|---|---|
+| 078024 | 393.735011-431.766032 | 1,677,168 | 38.031020 s (was 20.614989) |
+| 078025 | 431.766032-439.064989 | 321,884 | 7.298957 s (was 24.714989) |
+
+Pair sum 1,999,052 frames = 45.329977 s in both editions, unchanged to the sample. 078023 still
+ends on 393.735011 and 078026 still starts on 439.064989, both exact. No ayah has two homes: 24
+only in 078024 (both renditions), 25 only in 078025.
+
+Reads on the published files, both editions, whole file with 0.5 s of silence prepended: 078024
+opens on لا يذوقون فيها بردا ولا شرابا, carries the sheikh's repeat, and closes on ولا شرابا;
+078025 opens on إلا and closes on وغساقا. Corroborated by two recognisers.
+
+Profile probed on the pushed blobs: mp3, 44100 Hz, 2 channels, 128000 and 64000 bps. Tree 6349
+paths before and after; surah 078 still 41 files (078000-078040). Nothing else in either tree was
+touched.
+
+Blobs: 128k 078024 063d898f, 078025 b1138f8b; 64k 078024 e7ea55ac, 078025 480a0694. Old blobs
+128k b355220e / 206c58ce, 64k 995ff288 / b6d240d5. Commits: 128k 160afa30, 64k 636fdacb.
