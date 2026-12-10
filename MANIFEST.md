@@ -319,3 +319,27 @@ The two repeats in the surah are the ones the owner ruled on: the run repeat ins
 re-read whose basmala sits at the tail of 080016 by rule 80.
 
 Both editions are built from the same cuts: 44.1 kHz stereo, 128000 and 64000 bps, profile probed on the artifacts.
+
+## Correction: 033070/033071 seam — 33:71 was split eight words late (2026-12-10, both editions)
+Defect: the boundary between 033070 and 033071 sat eight words past the end of 33:70. 033070
+carried its own ayah and then 33:71 words 1-8 (يصلح لكم أعمالكم ويغفر لكم ذنوبكم); 033071 opened on
+33:71 word 9 (ومن يطع الله ورسوله) behind 6.04 s of digital silence (-74 to -78 dBFS) at its head.
+
+Read of the published (defective) files, whole file, one continuous read:
+  033070  يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا ... يصلح لكم أعمالكم ويغفر لكم ذنوبكم
+  033071  ومن يطع الله ورسوله فقد فاز فوزا عظيما      (canon words 9-14 of 33:71)
+
+The cut: both files re-cut from the full-rate master p112 (audioRef 11545009, 48 kHz stereo), the
+master the rest of the tree comes from, measured gain to the published files 0.9500. The boundary is
+now at master 1594.2200 s, the join between 33:70's last word (سديدا) and 33:71's first (يصلح).
+There is no silence between them, the reciter runs them together, so the cut sits on the word
+boundary moved to the nearest zero crossing within 10 ms, not on a silence midpoint.
+
+Arithmetic on the bytes: 033070 69.675 -> 50.430 s, 033071 25.855 -> 45.100 s; pair sum 95.530 s
+before and after, so the surah total and the tiling are unchanged. The 6 s of silence that used to
+sit at 033071's head now sits inside 033071 between word 8 (ذنوبكم) and word 9 (ومن يطع), where the
+master has it. Nothing was trimmed, nothing padded, no other file touched.
+
+Reads on the published files: 033070 opens on يا أيها الذين آمنوا اتقوا الله وقولوا قولا سديدا and
+ends on سديدا, with the reciter's own repeat of 33:70 intact; 033071 opens on يصلح لكم أعمالكم
+ويغفر لكم ذنوبكم and closes on فوزا عظيما. Commits: 128k e4195b2, 64k c25ab35.
