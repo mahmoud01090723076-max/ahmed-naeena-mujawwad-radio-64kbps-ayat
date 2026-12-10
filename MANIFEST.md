@@ -98,3 +98,31 @@ each later part (boundary heads) sit in the >0.50 bucket and are not defects.
   4324.536 s, i.e. +2.941 s over the master's 4321.595. The +2.941 is the new take's own
   performance and trailing silence, not published silence of ours; the -4.510 s exception above is
   superseded by it and is kept here as history.
+
+## 018-029 push record, taken from the commits (added 2026-12-10)
+Column 3 is the last commit on that surah's files in each repo, read from git history, not the tip
+at push time and not reconstructed from memory. File counts are the tree's path counts per surah
+and are identical in both editions.
+
+| surah | files | 128k last commit | 64k last commit |
+|---|---|---|---|
+| 018 Al-Kahf | 111 | 9284939 | d1db9bf |
+| 019 Maryam | 99 | 51e4c04 | c7feed0 |
+| 020 Ta-Ha | 136 | d872c1e | 83e41d0 |
+| 021 Al-Anbiya | 113 | 8206e2e | a58d507 |
+| 022 Al-Hajj | 79 | 7b919bf | 933c92b |
+| 023 Al-Mu'minun | 119 | 1b39468 | c553412 |
+| 024 An-Nur | 65 | c9a1ec3 | 78521f6 |
+| 025 Al-Furqan | 78 | 17671c4 | 96c3eca |
+| 026 Ash-Shu'ara | 228 | 1913f7c | adb6cf0 |
+| 027 An-Naml | 94 | 22cfb59 | 34ccbb2 |
+| 028 Al-Qasas | 89 | 3a15071 | c4fa8f8 |
+| 029 Al-Ankabut | 70 | fa50883 | f6ade81 |
+
+## Known gaps (not verified, recorded so they are not assumed)
+- Wasl/attack seams published unread: at a seam whose pre-silence is under 0.25 s the cut is not
+  checked by the dip test and owes a read. Counts of such seams in the published surahs:
+  030 18 of 61, 031 10 of 35, 032 9 of 31, 033 29 of 74. These seams are published and unread. They
+  are not re-cut; this line is the debt.
+- 011-017: the strict straddle test was not run (no onset table for those parts, transcripts cover
+  only p078-p085). Recorded as not run, never as a pass.
