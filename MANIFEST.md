@@ -21,7 +21,7 @@ the master holds. P is threshold-dependent by about +-2 s; only excesses above t
 | 011 Hud | 3.40 | 3.46 | 8.53 | -1.67 |
 | 012 Yusuf | 3.42 | 5.96 | 13.37 | -3.99 |
 | 013 Ar-Ra'd | 3.44 | 3.44 | 6.90 | -0.02 |
-| 014 Ibrahim | 1.19 | 5.51 | 6.68 | -0.01 (was +2.28; 014000's lead trimmed 2.26 s on 03:41) |
+| 014 Ibrahim | 1.19 | 5.51 | 6.68 | +0.02 (was +2.28; 014000's lead trimmed 2.26 s on 03:41) |
 | 015 Al-Hijr | 3.09 | 1.63 | 6.44 | -1.72 |
 | 016 An-Nahl | 3.17 | 1.96 | 5.80 | -0.67 |
 | 017 Al-Isra | 2.32 | 2.50 | unmeasurable | UNMEASURABLE |
