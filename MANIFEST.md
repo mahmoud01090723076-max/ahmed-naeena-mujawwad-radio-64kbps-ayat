@@ -652,3 +652,33 @@ Held, not cut:
 - 080016. Already repaired in this manifest: the file is 6.655011 s and reads كرام بررة, with the formula and
   the stray basmala tail removed. The screen's 17.94-23.14 s block refers to the version before that repair, so
   nothing was done to it.
+
+### 052007: the wasl basmala cut (2026-12-10, both editions)
+
+052007's block is not a bare basmala. The read is "بسم الله الرحمن الرحيم والطور و", so the basmala runs
+straight into the opening of a restart of الطور with no silence between them, and the boundary is a word
+boundary. Measured on the envelope of the file's own decode at 5 ms blocks (local median -29.8 dB, threshold
+-44.8 dB): the speech of الرحيم falls away at 30.775 s, the dip runs 30.780-30.950 s at -35 to -42 dB, which
+is 12 dB below the surrounding speech, and والطور's first voiced frame is at 30.955 s. The cut is the midpoint
+of that dip, 30.865 s. This is a wasl cut with no silence between the block and the restart, and it is
+recorded as such.
+
+The cut runs from 26.270 s, 0.20 s inside the leading silence, to 30.865 s, so neither the preceding ayah nor
+the restart is clipped. 052007 goes from 75.655011 s to 71.060023 s, 3,336,386 to 3,133,747 samples, identical
+in both editions. The restart of الطور stays, because a repeat stays.
+
+Boundary caveat: the boundary comes from the envelope, not from a forced alignment, because no aligner is
+available in this workspace. The dip is 180 ms wide and 12 dB deep, so the midpoint is unambiguous to within a
+few milliseconds, but it is an envelope measurement and not an alignment.
+
+### 077005 is a sourcing error, not a cut error (nothing changed)
+
+The file's audio is not in the parts that carry سورة المرسلات. Correlation of the whole published file against
+each part's decode, best candidate refined at full rate: p155 r 0.037, p156 r 0.031, p154 r 0.102. A correct
+match on this tree reads 0.9999, so there is no position in those three parts that holds this file.
+
+The reads agree with that. The whole file returns the basmala, and a window from 14.0 s returns "فلم وثائقي عن
+ذكرى", which is not Quranic text at all and reads like speech recognition landing on non-recitation audio.
+
+So the file cannot be repaired by cutting: it has to be re-sourced from the part that carries 77:5, at the
+position where that ayah sits, and then cut by this tree's rule. It is left untouched until that is decided.
