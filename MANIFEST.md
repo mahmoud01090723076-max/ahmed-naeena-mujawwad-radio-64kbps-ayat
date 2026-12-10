@@ -154,3 +154,29 @@ as passing.
 ## Boundary standard in this repository (added 2026-12-10)
 نعينع files keep mid-silence placement, as published. The owner's ruling of 2026-12-10 restores
 this state, and no 1.000 s rule is applied to any file here.
+
+## 006-009 part-opening prelude census (2026-12-10, مجود, both editions)
+Census over every part-opening file of p34-p55: 22 parts, 22 first files, each read for a prelude
+inside the file. No part-opening file in 006-009 starts at a part's own 0.000; the earliest is
+007189 at 5.500 s and the rest begin 18.2-266.5 s into their part. Every part master's head carries
+an isti'adha (about 0.61-5.33 s) and then a basmala (about 11.77-19.2 s). In 21 of the 22 parts the
+first file begins after the basmala, in silence, and its first 22 s read as ayah text with no
+prelude. 006000, 007000 and 008000 open on the basmala by design; 006000's speech runs 743.5-749.2
+in p34 and reads basmala only.
+
+Defect found and repaired: 007189, p47's opener, began at 5.500 s and its first speech was the
+basmala at 11.77-17.05 s, with ayah 7:189 starting at 24.80 s. Re-cut to start at the silence
+midpoint 20.925 s snapped to a zero crossing (trough -74 dBFS; seam kind: silence). Span
+5.500-110.830 -> 20.925-110.831, end boundary unchanged. 105.33 -> 89.906 s; 3,443 frames and
+89.905918 s in both editions. The published file opens on هو الذي خلقكم من نفس واحدة and closes on
+آتيتنا صالحا لنكونن من الشاكرين.
+
+Re-takes at part heads: eight parts have their first file starting 171-266 s in (p36 183, p37 260,
+p38 251, p44 192, p46 255, p48 201, p51 171, p54 266). After the basmala each of those heads
+carries a fresh performance of already-covered ayat, waveform match r 0.14-0.33 against the
+previous part, so they are not copies. Each head ends exactly on the previous run's last ayah
+(6:50, 6:78, 6:100, 7:103, 7:161, 8:17, 9:22, 9:96) and the next file opens the following ayah.
+No ayah is missing.
+
+Not claimed for this block: the sum gate over the whole surah and the per-part drift check are
+withdrawn and are not claimed as passing. Nothing in this section asserts either of them.
