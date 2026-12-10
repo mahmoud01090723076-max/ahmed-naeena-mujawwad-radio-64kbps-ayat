@@ -126,3 +126,37 @@ and are identical in both editions.
   are not re-cut; this line is the debt.
 - 011-017: the strict straddle test was not run (no onset table for those parts, transcripts cover
   only p078-p085). Recorded as not run, never as a pass.
+
+## Re-cut reverted (2026-12-10, owner ruling, both editions)
+The 030-033 onset re-cut pass recorded above was reverted in full. Owner ruling: نعينع stays on
+mid-silence placement, exactly as it was before the re-cut. Both editions were restored to the
+pre-re-cut bytes and pushed by explicit path, parent ref read first, parent diff 200/200, no
+deletions, tree 6349 paths before and after.
+
+| edition | tip | parent | files restored |
+|---|---|---|---|
+| 128k | b7ee20ce | 7f0133af | 200 |
+| 64k | 49b86733 | ea4ae59e | 200 |
+
+Classification before restoring (not a rebuild, not a content change, no third take): 201 changed
+paths per edition; 200 are the same take with a shifted boundary (correlation peak 0.989-1.004 at
+some lag); 030005 is the long shift (+11.55 s); 033073 is the one real exception and keeps its
+replacement blob (128k c4890159, 64k 819333d1) under the separate ruling above. The 64k edition was
+classified separately, not assumed to mirror the 128k. The re-cut versions are kept outside the
+repositories as a backup and are not published.
+
+Seam walk after the revert, both editions: 030 60 seams, 031 34, 032 30, 033 72; largest seam gap
+0.000 s everywhere. Part joins (030 107->108, 031 108->109, 032 109->110, 033 110->111 and
+111->112) listed separately. Frame totals run over the master span by a constant 0.065 s per file
+(LAME padding) plus 033's extra 7.45 s from the 033073 replacement, so the sum gate is not claimed
+as passing.
+
+## Boundary standard by reciter (added 2026-12-10)
+- نعينع (this repository): mid-silence placement, as published. The owner's ruling of 2026-12-10
+  restores this state, and no 1.000 s rule is applied to any file here.
+- عبد الباسط مجود (a separate repository, فقرات 69-76): every file opens with 1.000 s of silence
+  before its first speech frame. Pause >= 1 s takes the boundary 1.000 s before that frame with the
+  rest of the pause as the previous file's tail; a pause under 1 s gives the whole pause to the next
+  file with the previous file ending at speech; a wasl seam takes the read's word boundary. That
+  standard is recorded here only for cross-reference. It does not apply to any file in this
+  repository.
