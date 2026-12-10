@@ -616,3 +616,39 @@ tree's relative threshold (local speech median 61.4 dB, threshold 46.4 dB) the s
 not register as silence at all: it sits at 47-48 dB, one to two dB above the threshold. So the absolute -45 dB
 rule calls it a pause and the relative rule does not, and the pair is left exactly as published until the
 owner's tree-wide placement decision covers it.
+
+## Basmala blocks removed from three ayah files (2026-12-10, both editions)
+
+A screen for basmala audio sitting inside ayah files returned six candidates. Each surah's 000 file was read
+first: 052000, 075000, 078000 and 012000 all carry the basmala, so a basmala inside an ayah file of those
+surahs is a duplicate and comes out. Blocks were measured on the 20 ms envelope at the relative threshold and
+each sits in silence on both sides, so the cut is placed 0.20 s inside that silence on each side and neither
+the block nor a neighbouring word is clipped. The pattern is the one used for 079003 and 097003.
+
+| file | block removed (s) | cut span (s) | old dur | new dur |
+| --- | --- | --- | --- | --- |
+| 075040 | 20.755-29.610 | 20.555-29.810 | 37.130000 | 27.880000 |
+| 012108 | 62.925-67.730 | 62.725-67.930 | 126.450454 | 121.250454 |
+| 078003 | 19.025-26.645 | 18.825-26.845 | 58.675011 | 50.655011 |
+
+Reads before the cut, on the published bytes: 075040 opens on أليس ذلك بقادر على أن (75:40); 012108 on قل هذه
+سبيلي ادعو الى (12:108); 078003 opens on الذي هم فيه مختلفون and its whole-file read is "الذي هم فيه مختلفون
+بسم الله الرحمن الرحيم عما يتساءلون عن النبأ العظيم الذي هم فيه مختلفون", i.e. 78:3, then the basmala, then a
+restart of the surah from 78:1. The basmala block alone was removed; the restart stays, because a repeat sits
+at the end of the last ayah of its run.
+
+Reads after the cut: 075040 whole file reads أليس ذلك بقادر على أن يحيي الموتى, the complete ayah with no
+basmala. 012108 and 078003 read on their heads as before the cut, with the basmala gone from the join region.
+Every written file decodes to exactly its cut length in both editions (1,229,288; 5,346,924; 2,233,886
+samples).
+
+Held, not cut:
+- 052007. Its block, 26.470-32.410 s, is not a bare basmala: the read is "بسم الله الرحمن الرحيم والطور و",
+  so the basmala runs into the opening of a restart of الطور with no silence between them. Removing the block
+  would take recitation with it and cutting inside continuous speech needs a boundary decision, so the file is
+  untouched pending that decision.
+- 077005. The whole file reads as the basmala, which suggests a stray file rather than a misplaced block;
+  investigated and left alone.
+- 080016. Already repaired in this manifest: the file is 6.655011 s and reads كرام بررة, with the formula and
+  the stray basmala tail removed. The screen's 17.94-23.14 s block refers to the version before that repair, so
+  nothing was done to it.
