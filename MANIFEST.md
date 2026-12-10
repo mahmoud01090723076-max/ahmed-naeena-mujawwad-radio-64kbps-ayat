@@ -218,3 +218,10 @@ no lost pause and no basmala inside an ayah file.
 64k edition profile, checked 2026-12-10: 26 published 64k files spread from 001001 to 114001 all
 report mp3, 44100 Hz, 2 channels, 64000 bps, and every decoded frame count equals its 128k
 counterpart. The edition is uniform, so uniformity is the standard here and nothing is re-encoded.
+
+Build-script pins note (2026-12-10): three builders used in this lane, b1.py, b2.py and auto.py,
+take their spans from argv and therefore never held per-file pins. Their per-file record is
+acct.json, measured on the published files, not on any cut output. A reader who goes looking for
+pins in those scripts will not find them because none were ever there. The two builders that do
+hold literal pins name their فقرة and shipped commits inside the file: b9.py (009021, 009022) and
+rc189.py (007189, with the two pin samples 1004399 and 5319883).
