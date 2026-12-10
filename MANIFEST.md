@@ -522,3 +522,24 @@ sits at the end of the last ayah of its run, which both satisfy. No audio was to
 076029 did move in the correction above, but only its head: the seam before it moved to the midpoint of its
 pause so the file opens on its own ayah. Its own audio, its internal pause and its closing repeat are
 untouched.
+
+## Read record for the batch-1 correction (2026-12-10)
+
+The reads for the thirteen files corrected above, made on the published bytes after that correction. The
+reader's working recipe was used: where a clip opened on silence or mid-word the lead was trimmed to 0.30 s,
+0.50 s of silence was prepended, the clip was peak-normalised and encoded to mp3. Nine reads cover all five
+pairs.
+
+- 076012|076013, join of the two published files: متقین فیہا علی. 76:13 opens the second file on its own ayah.
+- 076017 head, read alone: يسقون فيها كاسا كان مزاجها زنجبيلا (76:17), and the trimmed clip gives ويسقون فيها
+  كأسا كان مزا. The seam is the end of 76:16 and 076017 opens on its own ayah.
+- 076019 head: ويطوف عليهم ولدان مخل. 76:19 opens on its own ayah.
+- 076027|076028, join: نحن خلقنا. 76:28 opens the second file on its own ayah.
+- 076028 head, 9 s: نحن خلقناهم وشددنا, i.e. 076028 carries the whole of 76:28 including its opening word.
+- 076029 head, 12 s: إن هذه تذكرة. 76:29 opens on its own ayah.
+- 077014 head: وما أدراك ما يوم, and on a longer clip وما أدراك ما يوم الفصل (77:14).
+- 094005 whole file: فان مع العسر. It opens on 94:5.
+- 094006 whole file, 0.50 s of silence prepended: ان مع العسر یسرا only. 094006 opens on 94:6 and does not
+  repeat 94:5, so this seam is correct as cut.
+
+Nothing in this note changed any audio. It records reads, not cuts, and no seam in this batch is left unread.
