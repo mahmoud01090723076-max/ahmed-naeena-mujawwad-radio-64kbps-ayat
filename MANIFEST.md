@@ -682,3 +682,50 @@ The reads agree with that. The whole file returns the basmala, and a window from
 
 So the file cannot be repaired by cutting: it has to be re-sourced from the part that carries 77:5, at the
 position where that ayah sits, and then cut by this tree's rule. It is left untouched until that is decided.
+
+### 077005 cut back to its own ayah (2026-12-10, both editions)
+
+The previous 077005 was 59.110 s and held three things in a row: 77:5 on its own, "فالملقيات ذكرا",
+from 2.340 to 7.671 s; then a basmala, 15.223 to 21.86 s; then a second run of 77:1 through 77:5 from a
+different take, 29.64 to 59.110 s. The silence between the first block and the basmala is 7.5 s and between
+the basmala and the run is 7.8 s, so this was two recitations stitched, not a repeat and not a misplaced block.
+
+The reads, in order, on the file's own decode at 10 ms blocks (local speech median -33.6 dB, threshold
+-48.6 dB, floor -60 dB):
+
+    2.340 -  7.671   فالملقيات ذكرا                       77:5
+   15.223 - 21.860   بسم الله الرحمن الرحيم                basmala
+   29.64  - 31.92    والمُرسلاتِ عُرفًا                    77:1
+   32.08  - 38.18    فالعاصفاتِ عَصفًا                     77:2
+   38.73  - 47.60    فالناشرات نشرا                        77:3
+   47.60  - 53.00    فالفارقات فرقا                        77:4
+   53.80  - 59.110   فالملقيات ذكرى                        77:5, second take
+
+The second run is faster than this tree's own files: 77:1 and 77:2 together take 8.56 s there, while 077001
+alone is 9.54 s in this tree, so the two halves did not come from the same recording. There is no
+صدق الله العظيم anywhere in the old file, so its tail was not a فقرة end either.
+
+The cut: the last voiced frame of 77:5 ends at 7.671 s, the basmala's first onset is at 15.223 s, and the
+midpoint of that pause is 11.446984 s. The cut is placed at the frame grid point nearest it, 504,576 samples
+= 11.441633 s, which is 5.351 ms before the midpoint, 3.770635 s after the last voiced frame and 3.781361 s
+before the basmala. The level across the 100 ms around the cut is -73.5 dB, the floor of the pause, so no
+voiced audio is removed and the head is untouched: the file still opens at 0 with its 2.340 s lead.
+
+Both editions are now 504,576 samples, 11.441633 s, from 2,606,751 samples, 59.110000 s. The 128k edition is
+a frame splice, not a re-encode: the kept 439 MPEG frames are the published frames byte for byte, with the
+Xing/Info frame's frame count, byte count, TOC and Lavc delay/padding rewritten so the stream decodes to
+exactly 504,576 samples. Its decoded audio is bit-identical to the published audio over those samples, checked
+sample by sample. The 64k edition is re-encoded at 64k from that same PCM. Both decode to exactly 504,576
+samples, and both read back "فالملقيات ذكرا" and nothing else, opening on it and ending on ذكرا.
+
+The removed audio was not part of this surah's run in this tree. 077000, 077001, 077002, 077003, 077004 and
+077006 are untouched: they read correctly and in the right order. Where 077000-077006 came from is still
+unidentified, since no part correlates with them, and that is a question for the owner, not evidence that
+they are wrong.
+
+This supersedes the section "077005 is a sourcing error, not a cut error" above. That section concluded from a
+whole-file read, which returned the basmala, and from a failed correlation against p154, p155 and p156, that
+the file could not be repaired by cutting. The whole-file read was returning the basmala because the basmala
+sits in the middle of the file, not because the file was one; read in windows, the file's own 77:5 is at the
+head, complete and correct. The part correlation still fails, and the source of that head is still
+unidentified, but the ayah the file is named for is present, so the repair is a cut at the seam.
