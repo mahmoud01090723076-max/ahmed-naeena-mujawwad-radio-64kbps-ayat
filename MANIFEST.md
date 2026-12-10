@@ -286,3 +286,36 @@ each, 44.1 kHz stereo, 128000 and 64000 bps, profile verified on the artifact.
 Nothing of the recitation was removed. The run of ayat 1, 2 and 3 and its closing repeat survive in
 order. Read on the corrected file: 6.58 والسابحات سابحة; 29.2-39.5 والنازعات غرقا والناشطات نشطا;
 43.56 والسابحات سابحة. No basmala remains anywhere in the file.
+
+## Correction: 080 (عبس) - the 1-16 run and 080019 re-cut at mid-silence
+
+Defect: 080011 was effectively empty; 080012 carried ayah 11; 080013 was one 24.7 s block carrying ayat 12-15;
+080014 repeated 14; 080015 was a fragment; 080016 carried 15 and 16; 080001 ended on AY2's first word;
+080003 ended on AY4's first words; 080006 opened on AY5's last word; 080009 opened on AY8's last word;
+080019 opened on all four words of AY18.
+
+Method: this tree places every seam at the MIDPOINT of its pause; the 1.000 s head rule belongs to the other tree
+and was not used. Every repaired file was re-cut whole from its part at its two midpoints, so no fresh encode is
+spliced onto older audio inside a file. 080016 keeps its published tail splice, because that join is the part
+156|157 source boundary (formula 1758.91, air to part 156's end 1765.163, then part 157 7.070-19.900).
+
+Midpoints measured on part 156, -45 dB on the 100 ms envelope, each the middle of its own pause:
+  head of 080001 1592.335 (pause 1589.13-1595.54) | 1|2 1601.130 (no pause; midpoint of the -35 dB dip 1601.07-1601.19)
+  2|3 1613.805 | 3|4 1629.740 | 4|5 1646.300 | 5|6 1653.495 | 6|7 1665.400 | 7|8 1679.225 | 8|9 1691.215
+  9|10 1694.400 | 10|11 1705.005 | 11|12 1718.085 | 12|13 1728.195 | 13|14 1736.865 | 14|15 1745.240 | 15|16 1750.935
+Files rewritten (span in seconds of the part): 080001 1592.335-1601.130 (8.795) | 080003 1613.805-1629.740 (15.935) |
+080005 1646.300-1653.495 (7.195) | 080006 1653.495-1665.400 (11.905) | 080008 1679.225-1691.215 (11.990) |
+080009 1691.215-1694.400 (3.185) | 080010 1694.400-1705.005 (10.605) | 080011 1705.005-1718.085 (13.080) |
+080012 1718.085-1728.195 (10.110) | 080013 1728.195-1736.865 (8.670) | 080014 1736.865-1745.240 (8.375) |
+080015 1745.240-1750.935 (5.695) | 080016 1750.935-1765.163 + part 157 7.070-19.900 (27.058) |
+080019 from part 157 235.250-243.250 (8.000), starting on the first frame of «من نطفة» because the repeated 080:18
+runs into 080:19 with no pause; the repeat stays at the tail of 080018, per the owner's ruling.
+
+080002, 080004 and 080007 are not rewritten and their audio is unchanged. Every other surah file is untouched.
+
+Acceptance test, run on the assembled surah (080000 plus all 42 ayah files in order, 551.121 s) and read as one
+continuous stream: the ayahs come back in order 1 to 42, each in its own file, with no ayah twice and none missing.
+The two repeats in the surah are the ones the owner ruled on: the run repeat inside 080024, and the part 157
+re-read whose basmala sits at the tail of 080016 by rule 80.
+
+Both editions are built from the same cuts: 44.1 kHz stereo, 128000 and 64000 bps, profile probed on the artifacts.
