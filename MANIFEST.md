@@ -411,3 +411,23 @@ Files re-cut to the midpoint in this commit: 004018, 004050, 004091, 004126, 004
 005013 (فقرة 18) also had a truncation defect: the published file ended at 2283.000, 1.15 s inside the ayah's
 own voiced tail (the sustained closing note runs to 2284.160). The re-cut restores it.
 
+
+## 033070|033071: wasl seam at a zero crossing, and the wasl rule (2026-12-10, both editions)
+The seam between 33:70 and 33:71 is wasl: the reciter runs سديدا into يصلح with no pause. Measured on one
+decode of p112 (audioRef 11545009, 48 kHz, 1747.754667 s), read from the decoded array and never from a
+seeked window:
+- At the seam, 1594.2200 s, the 10 ms envelope is -28 dB, and 1593.98-1596.00 is a single continuous
+  speech run at -25 to -33 dB with no block below -45 dB. The nearest lower-energy feature is a 100 ms
+  dip at 1593.87-1593.97 (minimum -51 dB), which sits inside سديدا's final syllable, the closure before
+  its alif madd, 0.25 s before the seam. It is not a gap between the two words.
+- Word onsets from the same decode: سديدا 1591.46-1594.24, يصلح 1594.24-1596.92. The seam is 20 ms
+  before يصلح's onset and 0.35 ms from the nearest zero crossing.
+- Tiling read from the published files: 033070 head 1543.790, tail 1594.220 (50.430 s); 033071 head
+  1594.220, tail 1639.320 (45.100 s). Zero gap at the seam, pair sum 95.530 s.
+
+Exception for later head audits: 033071's head carries 0.000 s of silence, because it opens on the
+remainder of the same note that closes 033070. This is the wasl rule, not a defect.
+
+Rule for this tree, from the owner's ruling of 2026-12-10: a wasl seam gets the zero crossing nearest the
+word boundary, and the manifest states it. Silence is never inserted to satisfy a head rule, because that
+would break one continuous sound into two.
