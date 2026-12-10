@@ -70,7 +70,7 @@ tables above stay as they were written.
 | 030 Ar-Rum | 61 | 2762.1200 (delta 0.000000) | dbf0984 | 55cdfd6 |
 | 031 Luqman | 35 | 1748.7200 (delta 0.000000) | f22d884 | e39bba7 |
 | 032 As-Sajdah | 31 | 1264.3050 (delta 0.000000) | 663b3cf | f96eacf |
-| 033 Al-Ahzab | 74 | 4317.085 (named exception, below) | f589af7 | e0db332 |
+| 033 Al-Ahzab | 74 | 4317.085 at the re-cut push, 4324.536 after the 033073 replacement | f589af7, then 5cbfe02 (033073) | e0db332, then 5edd7f3 (033073) |
 
 Cut rule: -c copy, frame offset by start_time plus half a frame at the head and minus half a frame
 at the tail; total frames against the master expected zero. Lead-in buckets (<=0.05 / <=0.20 /
@@ -94,3 +94,7 @@ each later part (boundary heads) sit in the >0.50 bucket and are not defects.
   from the source at 44.1 kHz stereo (the source is 16 kHz); the 64k was re-encoded from the new
   128k. Decoded samples 1,729,199 in both editions; Info/LAME header kept. Old blobs 128k
   3e10e646, 64k 4a6441dd; new blobs 128k c4890159, 64k 819333d1.
+- 033 sum gate after the replacement: 4317.085 - 31.760 (old 033073) + 39.211 (new 033073) =
+  4324.536 s, i.e. +2.941 s over the master's 4321.595. The +2.941 is the new take's own
+  performance and trailing silence, not published silence of ours; the -4.510 s exception above is
+  superseded by it and is kept here as history.
