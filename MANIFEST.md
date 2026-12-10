@@ -384,3 +384,30 @@ touched.
 
 Blobs: 128k 078024 063d898f, 078025 b1138f8b; 64k 078024 e7ea55ac, 078025 480a0694. Old blobs
 128k b355220e / 206c58ce, 64k 995ff288 / b6d240d5. Commits: 128k 160afa30, 64k 636fdacb.
+
+## Last-file tail convention (2026-12-10)
+
+
+Owner ruling: the last file of every فقرة ends at the MIDPOINT of the silence between the
+ayah's own last voiced frame and the onset of صدق الله العظيم (not the last frame, not the
+formula onset). Both numbers are measured on the source part at a fixed -45 dB threshold.
+
+| code | فقرة | ayah last voiced (s) | صدق الله العظيم onset (s) | file end = midpoint (s) |
+|---|---|---|---|---|
+| 003148 | 11 | 2260.924 | 2262.264 | 2261.594 |
+| 003185 | 12 | 2272.440 | 2273.760 | 2273.100 |
+| 004018 | 13 | 2295.800 | 2297.520 | 2296.660 |
+| 004050 | 14 | 2154.900 | 2156.440 | 2155.670 |
+| 004091 | 15 | 2344.968 | 2346.708 | 2345.838 |
+| 004126 | 16 | 2164.532 | 2167.272 | 2165.902 |
+| 004162 | 17 | 2198.340 | 2201.100 | 2199.720 |
+| 005013 | 18 | 2284.160 | 2285.940 | 2285.050 |
+| 005047 | 19 | 2442.556 | 2444.556 | 2443.556 |
+| 005081 | 20 | 2296.016 | 2297.816 | 2296.916 |
+
+Files re-cut to the midpoint in this commit: 004018, 004050, 004091, 004126, 004162, 005013, 005047, 005081.
+003148 and 003185 already ended at their midpoint (2261.594 vs 2261.600, 2273.100 vs 2273.100) and were left untouched.
+
+005013 (فقرة 18) also had a truncation defect: the published file ended at 2283.000, 1.15 s inside the ayah's
+own voiced tail (the sustained closing note runs to 2284.160). The re-cut restores it.
+
