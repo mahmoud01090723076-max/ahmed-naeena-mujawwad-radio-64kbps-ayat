@@ -180,3 +180,41 @@ No ayah is missing.
 
 Not claimed for this block: the sum gate over the whole surah and the per-part drift check are
 withdrawn and are not claimed as passing. Nothing in this section asserts either of them.
+
+### Census extended to all 160 parts (2026-12-10)
+The same screen was run over every part of the recitation, not only 006-009: 160 parts, 160
+part-opening files, one file read per part (first 14 s, no prompt, published 128k edition). The
+part's opening file is derived from the source's own part title (api.json), which states the surah
+and the ayah the part begins at, so the screen needs no part audio. That file is the only one that
+can begin inside a prelude: if a part head re-takes ayat already published from the previous part,
+the head is dropped and the opening file starts far past any basmala.
+
+Result: no ayah file in the mushaf carries a basmala or an isti'adha at its head. 159 of the 160
+part-opening files read as their own ayah text. The single basmala read is 001001, which is ayah 1
+of al-Fatiha, where canon makes the basmala the ayah: not a defect. No opening file is silence
+only; leads run 0.00 to 6.23 s. The only real instance of this class in the tree was 007189, found
+in the 006-009 pass above and repaired. The class was checked everywhere, not sampled.
+
+Three title traps, recorded so a later screen does not read them as defects:
+- p002's title reads "الفاتحة من آية 30 إلى 61" and actually means al-Baqara 30, because part 1
+  finished al-Fatiha and ran into al-Baqara. An ayah number above the named surah's count rolls
+  over to the next surah. 002030 reads ayah text.
+- p155's title names no ayah at all: "سورتا الإنسان والمرسلات كاملتان". It opens at 076001, which
+  reads ayah text.
+- p107 = 030001 returned an empty read on a window from 0.0 s and reads الم from 1.5 s. Empty
+  first read, not a defect.
+
+Basmala spans are recorded only for the 22 part heads built in this lane (p34-p55), where the
+isti'adha sits at about 0.6-5.3 s and the basmala at about 11.8-19.2 s. No span is given for the
+other 138 parts: the screen did not need their part heads and no measurement was taken. The column
+is left empty rather than filled from the 22 known parts.
+
+The 006000|006001 seam is wasl, settled by a read and not by a guess: 006000's basmala speech ends
+at 749.200 in p34 and 006001 starts at that same instant, so there is no pause between them. The
+words either side are the basmala's last word الرحيم closing 006000, and 006001 opening on
+الحمد لله الذي خلق السماوات والأرض, ayah 6:1. The rule asks for a read exactly here; the read shows
+no lost pause and no basmala inside an ayah file.
+
+64k edition profile, checked 2026-12-10: 26 published 64k files spread from 001001 to 114001 all
+report mp3, 44100 Hz, 2 channels, 64000 bps, and every decoded frame count equals its 128k
+counterpart. The edition is uniform, so uniformity is the standard here and nothing is re-encoded.
