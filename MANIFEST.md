@@ -257,3 +257,32 @@ editions: 0-18 s ليلة القدر خير من ألف شهر; 16-34 s إنّا
 An earlier lane's numbers for this file (61.640 -> 54.377959 s, removed span 7.562 s) are not
 reproduced here and are not used: that span did not equal that duration difference. The numbers
 above are the ones the bytes produce.
+
+## Correction: 079003 carried a basmala (النازعات 1-3)
+
+Defect: 079003 (52.844989 s) held a full basmala block at 19.32-25.71 s, between the opening
+repeat of ayah 3 and the run of ayat 1-3. A basmala belongs only in a 000 file, so the block comes
+out; the run and its closing repeat stay, by the same ruling as 097003.
+
+Read map of the published (defective) file, identical in both editions, threshold -45 dB on the
+5 ms envelope:
+  0.00- 4.53   silence, the file opens in silence
+  5.17- 8.92   والسابحات سبحا                      (ayah 3)
+  8.92-19.32   silence 10.40 s
+ 19.32-25.71   بسم الله الرحمن الرحيم              (the block removed)
+ 25.71-34.48   silence 8.77 s
+ 34.48-48.30   والنازعات غرقا والناشطات نشطا       (ayat 1 and 2)
+ 48.81-52.84   والسابحات سبحا                      (ayah 3 again, the closing repeat, kept)
+
+The cut: samples 852,012 to 1,133,811 of the 44.1 kHz decode were removed, that is 19.320000 to
+25.710000 s, placed at the block's own speech edges so neither the basmala nor the neighbouring
+words are clipped.
+
+Arithmetic, measured on the bytes: old decode 2,330,464 samples = 52.844989 s; new decode
+2,048,665 samples = 46.454989 s; removed 281,799 samples = 6.390000 s, which is exactly
+52.844989 - 46.454989. Both editions are built from the same cut of the 128k decode: 1,780 frames
+each, 44.1 kHz stereo, 128000 and 64000 bps, profile verified on the artifact.
+
+Nothing of the recitation was removed. The run of ayat 1, 2 and 3 and its closing repeat survive in
+order. Read on the corrected file: 6.58 والسابحات سابحة; 29.2-39.5 والنازعات غرقا والناشطات نشطا;
+43.56 والسابحات سابحة. No basmala remains anywhere in the file.
