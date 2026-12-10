@@ -431,3 +431,26 @@ remainder of the same note that closes 033070. This is the wasl rule, not a defe
 Rule for this tree, from the owner's ruling of 2026-12-10: a wasl seam gets the zero crossing nearest the
 word boundary, and the manifest states it. Silence is never inserted to satisfy a head rule, because that
 would break one continuous sound into two.
+
+## Correction: 080016 carried the formula and a stray basmala (2026-12-10, both editions)
+
+Defect: published 080016 held 80:16 and then, past it, صدق الله العظيم (master 1758.900-1764.680) and, after
+the part 156|157 splice, a bare بسم الله الرحمن الرحيم (file 17.94-23.14). Two owner rules broken: the formula
+is out everywhere except الناس, and a basmala belongs only in a 000 file. The tail was published under a
+reference to "rule 80", which this MANIFEST does not define, so it is not authority for the tail. The tail is
+removed and the file re-cut.
+
+Fix: 080016 re-cut whole from p156 (audioRef 11545360, 48 kHz stereo), decoded once to a wav and indexed in
+20 ms blocks, no -ss windows. Span master 1750.935-1757.590 (6.655 s). The head is unchanged at 1750.935, the
+15|16 midpoint, so 080015 still ends there. The new end is the MIDPOINT of the pause between the ayah's own
+last voiced frame and the formula: last voiced 20 ms block ends 1756.280, formula onset 1758.900 (silence to
+speech after 2.62 s of silence), midpoint 1757.590, i.e. 1.310 s past the ayah and 1.310 s before the formula.
+Level at the cut block -65.8 dBFS RMS; peak over the last 100 ms -55.8 dBFS. The cut sits in silence.
+
+Read whole, one continuous read per file, faster-whisper small, Arabic:
+  before  0.00 كرام بررة ... 5.94 صدق 8.60 الله 9.68 العظيم 13.32 | 16.80 بسم الله الرحمن الرحيم 22.58
+  after   0.00 كرام بررة ... 5.44   (no formula, no basmala)
+
+Tiling: 080015 untouched, 5.695760 s, still ends at 1750.935. The removed audio was the formula and a basmala
+only, so no ayah loses its only home: 80:16 keeps 080016 and 80:17 keeps 080017. Both editions 44.1 kHz stereo,
+128000 and 64000 bps, from the same cut.
