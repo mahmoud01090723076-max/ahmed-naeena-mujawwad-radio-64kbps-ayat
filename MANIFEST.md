@@ -795,3 +795,37 @@ nothing follows it but silence to 25.976848. 044018 opens on أن أدوا إل�
 
 No word was removed from the recitation: the repeat of رسول كريم moved from the head of 044018 to the tail of
 044017, which is where this tree puts a repeat of a run.
+
+### The five rows with no onset inside the file: all clean, nothing cut (2026-12-10, no audio changed)
+
+The seam list carried twenty rows with an onset inside the last 700 ms and five with none: 078023, 078034,
+079020, 079023, 104001. Those five were the residue of the list and are answered here, so a later reader can
+see they were examined rather than skipped.
+
+All five end at full speech level, with 40 to 65 ms of audio left after the last voiced block, and their
+successors open immediately, at 0.04 to 0.09 s. That is the wasl shape, not the defect shape, and there is no
+pause to move a boundary into.
+
+Read on the published bytes:
+
+    078023  whole file: لابثين فيها احقابا            78:23 complete, ends on أحقابا
+    078034  tail: دهاقا                                78:34 complete
+    079020  tail: الآية الكبرى                         79:20 complete
+    079023  tail: فحشر فنادى                           79:23 complete
+    104001  tail: لكل همزة لمزة                        104:1 complete
+
+Their successors open on their own ayat, read on the published bytes: 078024 on لا يذوقون فيها, 078035 on
+لا يسمعون, 079021 on فكذب وعصى, 079024 on فقال أنا ربكم, 104002 on الذي جمع مالا.
+
+Checked for duplication as well, since a file can end on its own ayah and still repeat its successor's opening:
+the last 1.0 to 1.6 s of each file correlated against the first 6 s of its successor, and the successor's first
+1.6 s against the whole of the earlier file. Best r 0.10 to 0.24 with no peak in either direction, so no audio
+is shared across any of the five boundaries.
+
+078023 needed the whole-file read: three windowed reads of its tail returned non-Arabic or wrong output
+(आह आह आह twice, then اقرأ), which is the reader failing on this stretch rather than a second phrase in the
+file. The whole 9.46 s reads the complete ayah in one pass.
+
+No file was cut, re-encoded or touched in this pass. With these five, every row of the 25-row seam list has an
+answer: seven were re-cut in batch 1, one more (085015|085016) in the section above, twelve closed as not
+defects, and these five closed the same way.
