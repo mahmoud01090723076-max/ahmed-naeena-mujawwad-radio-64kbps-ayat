@@ -597,3 +597,22 @@ the pair is contiguous in the part and only the boundary moved.
 The chain did not resolve it. Both files failed to correlate against my p160 decode (r 0.071 and 0.049), so
 there is no anchor in that part I trust, and the pair is left as published until the part is re-decoded and
 checked against audioRef 11545344.
+
+### Correction: 102001|102002 did anchor, and the pair is contiguous (2026-12-10, both editions)
+
+The paragraph above records that both files failed to correlate against the p160 decode. That was my search,
+not the audio. A targeted scan of p160 (audioRef 11545344) finds both files exactly:
+
+- 102001 starts at part sample 31,718,484 = 719.240000 s, r 0.999813 against the published file, and every
+  0.25 s window of the file returns r 1.000.
+- 102002 starts at part sample 32,133,130 = 728.642404 s, r 0.999990, every 0.5 s window r 1.000. That is
+  exactly 102001's start plus its published length of 414,646 samples, so the pair is contiguous to the
+  sample: no gap, no overlap, no lost audio, and the chain and the correlation agree.
+
+What is open is placement, not contiguity. The audit lane's pause is 728.970-729.460 with midpoint 729.215, so
+the published seam at 728.642404 sits 0.3276 s before the pause begins and 0.5726 s before its midpoint, which
+would put the whole pause and 0.33 s of the preceding audio in 102002's lead. Measured on the part at this
+tree's relative threshold (local speech median 61.4 dB, threshold 46.4 dB) the stretch 728.980-730.880 does
+not register as silence at all: it sits at 47-48 dB, one to two dB above the threshold. So the absolute -45 dB
+rule calls it a pause and the relative rule does not, and the pair is left exactly as published until the
+owner's tree-wide placement decision covers it.
