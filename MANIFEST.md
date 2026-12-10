@@ -151,12 +151,6 @@ Seam walk after the revert, both editions: 030 60 seams, 031 34, 032 30, 033 72;
 (LAME padding) plus 033's extra 7.45 s from the 033073 replacement, so the sum gate is not claimed
 as passing.
 
-## Boundary standard by reciter (added 2026-12-10)
-- نعينع (this repository): mid-silence placement, as published. The owner's ruling of 2026-12-10
-  restores this state, and no 1.000 s rule is applied to any file here.
-- عبد الباسط مجود (a separate repository, فقرات 69-76): every file opens with 1.000 s of silence
-  before its first speech frame. Pause >= 1 s takes the boundary 1.000 s before that frame with the
-  rest of the pause as the previous file's tail; a pause under 1 s gives the whole pause to the next
-  file with the previous file ending at speech; a wasl seam takes the read's word boundary. That
-  standard is recorded here only for cross-reference. It does not apply to any file in this
-  repository.
+## Boundary standard in this repository (added 2026-12-10)
+نعينع files keep mid-silence placement, as published. The owner's ruling of 2026-12-10 restores
+this state, and no 1.000 s rule is applied to any file here.
