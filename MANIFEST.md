@@ -543,3 +543,57 @@ pairs.
   repeat 94:5, so this seam is correct as cut.
 
 Nothing in this note changed any audio. It records reads, not cuts, and no seam in this batch is left unread.
+
+## The thirteen short-gap rows examined, one seam cut (2026-12-10, both editions)
+
+The thirteen rows held back from the batch-1 correction were measured against their parts. Twelve are not seam
+defects. One is. This section records the closures as well as the cut, so that a later reader can see the list
+was answered rather than left open.
+
+### Twelve rows closed as not defects, no audio touched
+
+Each of these files was read on its published bytes and ends on its own ayah's last word, so there is no pause
+to move to and nothing bled into it: 075017 on وقرآنه at 3.24 of 3.39 s; 079017 on طغى at 11.20 of 11.28 s;
+084018 on اتسق at 4.94 of 4.96 s; 093003 on قلى at 7.08 of 7.10 s; 104007 on الأفئدة at 8.12 of 8.59 s;
+088014 on موضوعة at 6.72 of 7.39 s. 081016, 081017, 084017, 088004, 088015 and 102001 belong to the same
+class: the quiet stretches that made them look defective sit inside words, which is the click artefact in its
+other direction. None of the twelve was re-cut and none was re-encoded.
+
+### One seam was defective: 085015|085016 re-cut at the part
+
+Defect: 085015 (5.250000 s) ended 0.63 s past its own last word. ذو العرش المجيد ends at 4.545 s of the file,
+4.620-5.220 s is the opening of 85:16, and 085016's own head carried nothing of it. So the earlier file held
+the next ayah's opening, the defect class corrected seven times in batch 1.
+
+Measured on the single decode of p158 (audioRef 11545049): 085015 starts at part sample 27,037,710
+(613.100000 s, r 0.999987 against the published file, and it is exactly 085016's measured start of 27,269,235
+minus 085015's published length, so the chain and the correlation agree to the sample). The envelope at the
+relative threshold (local speech median 61.2 dB, threshold 46.2 dB) shows المجيد's last voiced block at
+4.545 s, a dip from 4.550 to 4.620 s, and 85:16's onset at 4.620 s. The cut is the midpoint of that dip,
+4.585 s, snapped to the mp3 frame grid of 1,152 samples, which is 4.571429 s of the file, part sample
+27,239,310. The parent instruction gave 4.620 s for the same point; the part's own envelope puts the word end
+60 ms earlier, and the part wins by the 50 ms rule. The cut sits 48 ms before 85:16's onset, so the onset is
+whole in 085016.
+
+Numbers:
+
+| file | part span (s) | old samples | new samples | old dur | new dur |
+| --- | --- | --- | --- | --- | --- |
+| 085015 | 613.100000-617.671429 | 231,525 | 201,600 | 5.250000 | 4.571429 |
+| 085016 | 617.671429-628.910000 | 465,696 | 495,621 | 10.560000 | 11.238571 |
+
+Pair sum 697,221 samples before and after, unchanged. Both files re-cut from the part decode at gain 0.95 and
+encoded 128k and 64k from the same cut; each decodes to exactly its cut length in both editions.
+
+Reads on the new bytes: 085015 whole reads ذو العرش المجيد, i.e. it now ends on its own ayah's last word.
+085016 whole reads فعال لما يريد, the close of 85:16, so 85:16 is now wholly inside 085016. The carried
+opening at 085016's head was not transcribed by the reader in three attempts (whole file, first 3 s, and the
+part region 3.9-10.5 s), so the word-level half of that check is not in hand; what is established is that the
+material is at 085016's head, that 085015 ends on المجيد, and that the pair sum is exact. Nothing was lost:
+the pair is contiguous in the part and only the boundary moved.
+
+### 102001|102002 not touched
+
+The chain did not resolve it. Both files failed to correlate against my p160 decode (r 0.071 and 0.049), so
+there is no anchor in that part I trust, and the pair is left as published until the part is re-decoded and
+checked against audioRef 11545344.
