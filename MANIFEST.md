@@ -1236,3 +1236,51 @@ repeat of 39:39's close; 040074, a long file that repeats 40:73, accepted.
 Still open in the range, recorded so that it is not assumed finished: 053049 and 054010 are measured but not
 cut, held by the tail freeze; and the tight wasl joins on the 121-row list have been read at about a quarter of
 them, the rest not yet read at pair level. The head sweep reads heads, not pair joins.
+
+## Seam 037154 | 037155 — word split across the join (wasl pass)
+
+37:154 ends «ما لكم كيف تحكمون» and 37:155 is «أفلا تذكرون». The seam cut تحكمون in half: 037154 ended on «تح»
+and 037155 opened on «كمون». Measured, both editions: 037154 is 377,055 samples = 8.550000 s, head silence
+1.185 s, speech 1.185 to 8.509 s, tail silence 0.041 s, and its last word runs to the final sample with no decay,
+end drop -2.6 dB. 037155 is 634,158 samples = 14.380000 s, head silence 0.165 s, speech to 12.371 s. The pair's
+tail-to-head cross-correlation is 0.0319, so nothing was played twice; the word was simply cut.
+
+The cut: the first 2.45 s of 037155, the whole of «كمون», moves to the end of 037154. 037154 keeps its own
+frames and takes 037155's frames 0 to 94, with its own delay 576 and its own padding 616. 037155 keeps its
+frames 93 to the end, with delay 927 and its own padding 1,681.
+
+Result, both editions, sample exact:
+
+    037154    377,055 + 107,487 =   486,495 samples = 11.031633 s  (was 8.550000 s)
+    037155    634,158 - 107,487 =   526,671 samples = 11.942653 s  (was 14.380000 s)
+    pair sum 1,011,213 samples = 22.930000 s, unchanged
+
+The moved audio is 2.437347 s against the 2.45 s asked for, 13 ms short, the frame grid's own step.
+
+Artifacts: the join inserts 037154's own last-frame flush of 616 samples and 037155's 576 priming samples, 27 ms
+of near-silence, so the decoded lengths sum to 1,012,405 against 1,011,213 while the real audio is unchanged.
+
+Reads. Before: 037154's last 1.6 s read «كيف» and its last 3.0 s «كيف»; 037155's first 2.2 s read «कोमो», and
+the head-sweep clip read «कुमार». After: the new 037154 over its last 3.5 s reads «تفتحكمون», the whole word now
+at its end; the new 037155 opens on a quiet lead of 4.7 s and from 4.6 s reads «أفلا تذكرون», with no fragment
+of the previous word in its head.
+
+## Wasl pass: 121 tight joins, results (2026-12-11)
+
+All 121 tight joins were read at the earlier file's tail, 3.0 s each, and every one was tested for audio
+duplication between that tail and the successor's head. The highest correlation in the whole list is 0.2981
+(j056060056061); none is above 0.5, so no join repeats a passage.
+
+One defect came out of the pass and was repaired above: 037154|037155, a word split across the join.
+
+Three candidates were examined and cleared, recorded so they are not examined again:
+- 055019|055020, correlation 0.0644. 055019's tail reads «فانيل», which is يلتقيان complete, and 055020's head
+  reads «بينهم», its own «بينهما». Not split.
+- 056005|056006, correlation 0.0860. 056005's tail reads «لو بس», which is بسا complete, and 056006's head reads
+  «فكانت هبا», its own text. Not split.
+- 056032|056033, correlation 0.0542. 056032's tail reads «كثيرا», which is كثيرة complete, and 056033's head
+  does not carry a fragment. Not split.
+
+053049|053050 and 054010|054011 were measured against the same rule: tail-to-head correlation 0.0418 and 0.0129,
+and the successor's first 6 s found inside the earlier file at 0.0546 and 0.0821. No audio duplication, so
+nothing was cut; both pairs are as published.
