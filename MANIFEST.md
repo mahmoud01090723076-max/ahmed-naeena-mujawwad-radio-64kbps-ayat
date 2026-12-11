@@ -1020,3 +1020,69 @@ of each of those boundaries is silence, so no word is affected in either file. T
 re-centring is a change of appearance with no recitation behind it, and a cut is a real risk taken for no
 gain. A later reader should not read this note as a seam that was missed, and should not read the 43/57 pair
 as the rule, which it is not.
+
+### 040071 | 040072: the successor opened on the previous ayah's last word (2026-12-11, both editions)
+
+040072 began with a word that is not its own. Its first voiced sound, at 3.285 s after 3.285 s of head
+silence, reads يسحبون, and يسحبون is the last word of 40:71, already complete at the end of 040071. 40:72
+opens فِى الْحَمِيمِ ثُمَّ فِى النَّارِ يُسْجَرُونَ, so nothing of 40:72 is missing from the head; the file
+carried one extra word of the ayah before it.
+
+It is the reciter's re-take, not duplicated audio: the correlation of 040071's tail, 18.30-21.45 s, against
+040072's head gives best r 0.038 at any lag up to 3 s. He said the word again to cross the ayah boundary,
+the same shape as the رسول كريم repeat in the 044017|044018 fix, where the repeat was moved to the end of the
+earlier file. It is kept, not removed, and placed the same way.
+
+Measured at 1 ms blocks, local speech median -15 dB with the -60 dB floor:
+
+    040071   25.010000 s, median -24.78, threshold -39.78
+             3.114 - 13.460  إذ الأغلال في أعناقهم والسلاسل
+             13.460 - 18.440  4.98 s pause inside the ayah
+             18.440 - 21.421  يُسْحَبُونَ, the ayah's last word
+             21.421 - 25.010  3.588 s of silence
+    040072   22.220000 s, median -24.57, threshold -39.57
+             0.000 -  3.285  silence
+             3.285 -  5.063  يسحبون, the re-take
+             5.063 -  5.191  128 ms gap
+             5.191 - 16.414  في الحميم ثم في النار يسجرون, all of 40:72
+             16.414 - 22.220  5.806 s of silence
+
+The cut: the block from 3.285 to 5.063 s moves to the end of 040071. On the frame grid, decoded samples
+congruent to 576 modulo 1,152 in both editions, that block is frames 126 to 195 of 040072, decoded
+144,576 to 225,216, which is 3.278005 to 5.107029 s, 80,640 samples. The word itself, 144,868 to 222,912,
+sits inside it with silence on both sides. The block end is set at 225,216 rather than the nearest grid point
+to 5.063, 222,912, because 040071's own padding, 1,251 samples, is spent at the end of the appended block and
+would otherwise have trimmed the last 28 ms of the word; at 225,216 the trim lands 1,053 samples past the
+word's end, inside the 128 ms gap, and no part of في is carried over.
+
+Result, both editions, sample exact:
+
+    040071  1,102,941 + 80,640 = 1,183,581 samples = 26.838571 s  (was 25.010000 s)
+    040072    979,902 - 80,640 =   899,262 samples = 20.391429 s  (was 22.220000 s)
+    pair sum 2,082,843 samples = 47.229999 s, unchanged
+
+Both editions are frame splices of their own frames. 040071 keeps its 959 frames byte for byte and takes
+040072's frames 126 to 195, 70 frames, with delay 576 and padding 1,251, so it decodes to exactly 1,183,581.
+040072 keeps its frames 0 to 125 and 196 to 851, 782 frames, with its own delay 576 and its own padding
+1,026, so it decodes to exactly 899,262. Verified by decoding both: 040071's first 1,102,941 samples are
+bit-identical to the old file; the appended content matches 040072's old audio from 144,576 to 223,965 for
+79,389 samples, identical after the first 2,000; 040072's first 144,576 samples are bit-identical to the old
+file to within 94 of 32,768, which is its first frames decoding without the previous stream's bit reservoir;
+and its remaining 754,686 samples match the old audio from 225,216 onward exactly after their first 2,000.
+
+Artifacts, stated as on 044 and 050: the join inserts 1,251 samples of 040071's own last frame, the tail that
+its padding used to trim, at 28 ms and at -79 dB; the appended block's first 2,000 samples differ from the old
+audio by at most 1,123 (128k) and 1,123 (64k) of 32,768 because they decode without 040072's preceding frames;
+and 040072's first samples after the gap differ by at most 646 and 591. The end of 040071 is the word's own
+decay, -31 dB over its last 40 ms, with no trailing silence added.
+
+Reads, both editions. Before the cut: 040071's tail 13.2-21.5 read يُسْحَبُونَ; 040072's head 3.1-9.2 read
+يسحبون في الحميم; a 2.45 s window over 3.2-5.15 read يسحبون alone and a 3.0 s window over 5.10-7.60 read
+في الحميم alone, which is how the word's edges were placed. After the cut: the new 040071 over 17.0-26.84
+reads يسحبون يسحبون, both renderings, the repeat now at the end of 40:71 where this tree puts a repeat; and
+the new 040072 over 3.0-10.5 reads في الحميم ثم في النار, with no leading يسحبون, so the word is not repeated
+across the two files.
+
+This was found by reading, not by the structural screen: the pause split for this pair is ordinary, 3.588 s
+against 3.285 s, and the join is not tight. The screen's late-tail shape flagged 040071 and the read explained
+it, but the defect was at the successor's head.
