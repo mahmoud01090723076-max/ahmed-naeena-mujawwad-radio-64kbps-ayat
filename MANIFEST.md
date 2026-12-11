@@ -989,3 +989,34 @@ head at 128k (the 64k whole-file read and the joined read both give الذين �
 editions are spliced at the same sample), and the joined clip of 052022|052023, which the reader returned as
 no speech six times in both editions even though each side reads correctly on its own. 052023's head read
 يتنازعون فيها كأسا at 128k only after a 6 dB boost, and the 053039 tail read only inside the joined clip.
+
+### هود 011: the three أولئك seams checked and clean, two pauses left off-centre (2026-12-11, both editions)
+
+Three seams were reported as splitting أولئك across the boundary at the head of 11:16, 11:20 and 11:21:
+011015|011016, 011019|011020 and 011020|011021. Measured and read on the published bytes of both editions,
+all three are already correct in this tree. Nothing was cut and no audio changed in either edition.
+
+    011015 ends on لا يبخسون, 11:15's last word, then 10.891 s of silence to 40.930000 s
+    011016 opens on أولئك الذين ليس لهم في, 11:16 from its first word, in both editions
+    011019 ends on كافرون, 11:19's last word, then 5.288 s of silence
+    011020 opens on أولئك لم يكونوا معجزين, in both editions
+    011020 ends on يبصرون, 11:20's last word, then 9.668 s of silence
+    011021 opens on أولئك الذين خسروا, in both editions
+
+The whole word sits at the head of each successor and no fragment of it sits in any predecessor's tail, so
+there is nothing to move. Measured at 1 ms blocks on the 128k decode, local speech median -15 dB with the
+-60 dB floor: 011015 median -33.17, threshold -48.17; 011016 -30.28 / -45.28; 011019 -33.92 / -48.92;
+011020 -34.86 / -49.86; 011021 -37.42 / -52.42. The tails carry no voiced block above -52.7, -47.9 and
+-52.2 dB respectively from the end of speech to the end of file.
+
+Two of these three pauses are not centred, and they are recorded here as they stand rather than re-cut:
+
+    011015|011016   pause 13.209 s, split 10.891 s at the tail of 011015 and 2.318 s at the head of 011016, 82/18
+    011019|011020   pause 12.376 s, split 5.288 s and 7.088 s, 43/57
+    011020|011021   pause 11.869 s, split 9.668 s and 2.201 s, 81/19
+
+The first and third sit 4.3 s and 3.7 s off the midpoint this tree uses elsewhere. Every sample on both sides
+of each of those boundaries is silence, so no word is affected in either file. They are left as published:
+re-centring is a change of appearance with no recitation behind it, and a cut is a real risk taken for no
+gain. A later reader should not read this note as a seam that was missed, and should not read the 43/57 pair
+as the rule, which it is not.
