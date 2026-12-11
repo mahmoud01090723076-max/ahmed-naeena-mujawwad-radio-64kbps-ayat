@@ -1153,3 +1153,17 @@ Reads. Before the cut: 037022's last 3.2 s read «كانوا»; 037023's first 2
 window read «دون اللہ». Windows starting at 1.10 and 1.25 s read «من دون» while windows starting at 0.80 and
 0.95 s still read the preceding word, which places the word boundary at 1.02 to 1.08 s. After the cut: the
 new 037023 over its first 4.2 s reads «من دون», with no word from 37:22 in its head.
+
+## Seam 039039 | 039040 — source repeat, not a seam defect (head sweep)
+
+039040's head carries «فسوف تعلمون» after 3.1 s of silence, and 039039 ends on the same phrase: its speech
+runs to 28.561 s of a 31.655 s file and is followed by 3.093 s of silence. The phrase therefore appears on both
+sides of the seam.
+
+Test: cross-correlation of 039039's last 6.05 s of speech against 039040's first 12 s peaks at 0.074, and of
+the last 6.0 s against the first 6.0 s at 0.024. Two different utterances, not one clip used twice. The pause
+is ordinary on both sides, 3.093 s and 3.114 s, so the boundary is not a tight one. The reciter repeats the
+closing phrase of 39:39 as he begins 39:40.
+
+Nothing was cut or moved. 039039 is 31.655 s and 039040 is 29.465 s in both editions, as published. Reads:
+039039 over 23.5 to 28.6 s reads «سوف تعلمون»; 039040 over 3.0 to 12.5 s reads «فسوف تعلمون من يأتيه عذاب».
