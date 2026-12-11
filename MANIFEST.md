@@ -1086,3 +1086,70 @@ across the two files.
 This was found by reading, not by the structural screen: the pause split for this pair is ordinary, 3.588 s
 against 3.285 s, and the join is not tight. The screen's late-tail shape flagged 040071 and the read explained
 it, but the defect was at the successor's head.
+
+## Seam 037131 | 037132 — word split across the join (found by the head sweep, 128k and 64k)
+
+The seam was cut inside a word: 037131 ended on «المح» and 037132 opened on «سنين», the two halves of
+المحسنين, the last word of 37:131. 037131's speech ran to its last sample (tail silence 0.001 s) and 037132
+opened with 0.002 s of silence, so the join carried no pause at all, while the pair's real pause, 4.05 s at
+3.030 to 7.080 s, sat three seconds inside 037132, ahead of 37:132's first word إنه.
+
+Measured on the published files, 128k and 64k identical in length: 037131 431,960 samples = 9.795011 s,
+037132 933,167 samples = 21.160249 s, pair sum 1,365,127 samples = 30.955260 s. Cross-correlation of 037131's
+last second against 037132's head peaks at 0.145, and the levels are continuous across the join (-46 dBFS
+into -45 dBFS), so nothing was duplicated and nothing was missing; only the boundary was in the wrong place.
+
+The cut: the whole head of 037132 up to the middle of that pause moves to the end of 037131. 037131 keeps its
+376 frames byte for byte and takes 037132's frames 0 to 194, 195 frames, with its own delay 576 and its own
+padding 616. 037132 keeps its frames 194 to 811, 618 frames, with delay 536 and its own padding 1,681, so it
+starts exactly where 037131's padding stops.
+
+Result, both editions, sample exact:
+
+    037131    431,960 + 223,448 =   656,600 samples = 14.888889 s  (was 9.795011 s)
+    037132    933,167 - 223,448 =   709,719 samples = 16.093401 s  (was 21.160249 s)
+    pair sum 1,365,127 samples = 30.955260 s, unchanged
+
+The moved audio is 5.066848 s against the 5.055 s asked for, 11 ms long, the frame grid's own step. Both
+editions are frame splices of their own frames, not transcodes.
+
+Artifacts: the join inserts 1,192 samples, 27 ms, of silence where 037131's own last-frame flush, 616 samples,
+now plays instead of being trimmed, followed by 037132's 576 priming samples; the decoded lengths therefore
+sum to 1,366,319 rather than 1,365,127 while the real audio is unchanged. The first frames after the join
+decode without 037132's preceding bit reservoir, which changes them slightly over their first 25 to 40 ms.
+
+Reads. Before the cut: 037131's last 4.2 s read «ذلك نجزي المح» and its last 1.4 s read «الم»; 037132's first
+3.2 s read «سنين», and a window over 3.2 to 12.0 s read «إنه من» after the pause. After the cut: the new
+037131 over its last 5.0 s reads «سنين», the whole word now at the end of 37:131; the new 037132 over its
+first 4.2 s reads «إنه», with no leading fragment.
+
+## Seam 037022 | 037023 — first word of 037023 belonged to 37:22
+
+037023 opened on «يعبدون», the last word of 37:22, and 037022 ended on «وما كانوا» with speech to its last
+sample; the junction between the two words carried no pause, 0.008 s of silence, while the pair's pause of
+7.770 s sat at 8.809 s inside 037023. The word was not duplicated and no samples were missing; the file
+boundary simply fell one word early.
+
+Measured on the published files, both editions: 037022 1,618,911 samples = 36.710000 s, 037023 1,213,412
+samples = 27.515011 s, pair sum 2,832,323 samples = 64.225011 s.
+
+The cut: 037023's frames 0 to 42, 43 frames, move to the end of 037022. 037022 keeps its 1,407 frames and
+takes them with its own delay 576 and its own padding 1,377. 037023 keeps its frames 41 to 1,054, 1,014
+frames, with delay 927 and its own padding 1,372.
+
+Result, both editions, sample exact:
+
+    037022  1,618,911 + 47,583 = 1,668,447 samples = 37.833265 s  (was 36.710000 s)
+    037023  1,213,412 - 47,583 = 1,165,829 samples = 26.436032 s  (was 27.515011 s)
+    pair sum 2,832,323 samples = 64.225011 s, unchanged
+
+The moved audio is 1.078980 s against the 1.080 s asked for, 1 ms short.
+
+Artifacts: the join inserts 1,953 samples, 44 ms, of near-silence, 037022's own last-frame flush of 1,377
+samples plus 037023's 576 priming samples; the decoded lengths sum to 2,834,276 against 2,832,323 while the
+real audio is unchanged. The join sits between two words, not inside one.
+
+Reads. Before the cut: 037022's last 3.2 s read «كانوا»; 037023's first 2.6 s read «أعوذ من» and the next
+window read «دون اللہ». Windows starting at 1.10 and 1.25 s read «من دون» while windows starting at 0.80 and
+0.95 s still read the preceding word, which places the word boundary at 1.02 to 1.08 s. After the cut: the
+new 037023 over its first 4.2 s reads «من دون», with no word from 37:22 in its head.
