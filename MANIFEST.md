@@ -1284,3 +1284,21 @@ Three candidates were examined and cleared, recorded so they are not examined ag
 053049|053050 and 054010|054011 were measured against the same rule: tail-to-head correlation 0.0418 and 0.0129,
 and the successor's first 6 s found inside the earlier file at 0.0546 and 0.0821. No audio duplication, so
 nothing was cut; both pairs are as published.
+
+## Final line, parts 034-057 (2026-12-11)
+
+Heads examined: 1,522 of 1,522, every file in parts 034-057, each read at its head.
+
+Tight wasl joins examined: 121 of 121, each read at the earlier file's tail and tested for audio duplication
+against the successor's head; the highest correlation in the list is 0.2981 and none is above 0.5.
+
+Files repaired and verified: 19, counting the eleven recorded before the head sweep, the six the sweep produced
+(040071, 040072, 037131, 037132, 037022, 037023) and the two from the wasl pass (037154, 037155). Each was cut
+on its own frames in both editions, decoded to its stated length, and read again before it was pushed.
+
+Files recorded as accepted or as needing a human ear, by name: 038011, head needs a human ear; 039040, the
+sheikh's own repeat of 39:39's close; 040074, a long file that repeats 40:73; 053049 and 053050, measured at
+0.0418 tail to head and 0.0546 by containment, below the duplication rule, left as published; 054010 and
+054011, measured at 0.0129 and 0.0821, below the rule, left as published. Three wasl candidates were examined
+and cleared and are recorded so they are not examined again: 055019 with 055020 at 0.0644, 056005 with 056006
+at 0.0860, and 056032 with 056033 at 0.0542.
