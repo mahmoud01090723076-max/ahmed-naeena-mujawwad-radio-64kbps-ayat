@@ -1221,3 +1221,18 @@ is 0.0569, so no passage plays twice and the word sits only in 055027. Recorded,
 Two real defects came out of the sweep and were repaired and pushed: 037131|037132, a word split across the
 join, and 037022|037023, whose head carried the last word of 37:22. Three cases were recorded and left alone:
 038011 (needs a human ear), 039040 (source repeat) and 040074 (long file and repeated ayah, accepted).
+
+## Closing totals, parts 034-057 (2026-12-11)
+
+Heads examined: 1,522 of 1,522. Every file in parts 034-057 was read at its head.
+
+Files repaired and verified in the range: 17. That is the eleven already recorded before the head sweep plus
+the six the sweep produced: 040071 and 040072, 037131 and 037132, 037022 and 037023. Each was cut on its own
+frames in both editions, decoded to its stated length, and read again before it was pushed.
+
+Files recorded and left as published: three. 038011, whose head needs a human ear; 039040, the sheikh's own
+repeat of 39:39's close; 040074, a long file that repeats 40:73, accepted.
+
+Still open in the range, recorded so that it is not assumed finished: 053049 and 054010 are measured but not
+cut, held by the tail freeze; and the tight wasl joins on the 121-row list have been read at about a quarter of
+them, the rest not yet read at pair level. The head sweep reads heads, not pair joins.
