@@ -1182,3 +1182,22 @@ the two files, and the seam is an ordinary pause on both sides, not a tight join
 
 No repair and no re-cut. Whether «جند ما» is in the audio cannot be settled by the transcript, so this head is
 recorded as needing a human ear. No master was pulled and no further attempts were made on it.
+
+## 040074 — long file and repeated ayah, accepted (head sweep)
+
+040074 is 85.125 s and opens on «ثم قيل لهم أين ما كنتم تشركون», the opening of 40:73, then carries 40:74
+through «كذلك يضل الله الكافرين». 040073, 23.945 s, also opens on «ثم قيل لهم أين ما كنتم تشركون» and runs
+that ayah. A long file and a repeat of an earlier ayah are normal in this recitation: owner's decision,
+2026-12-11. Nothing was cut, moved or merged, and the head is not a defect.
+
+Measured, both editions: 040073 23.945 s, head silence 5.280 s, speech 5.280 to 19.382 s, tail 4.563 s.
+040074 85.125 s, head silence 4.030 s, speech 4.030 to 78.180 s, tail 6.944 s. Cross-correlation of 040073's
+last 4 s against 040074's first 12 s peaks at 0.2545, so no audio block moved across the seam.
+
+Reads: 040073 over 5.0 to 13.0 s reads «ثم قيل لهم أين ما» and over 12.5 to 19.5 s reads «تم تشرکون». 040074
+over 4 to 20 s reads «ثم قيل لهم اين ما كنتم تشركون من دون الله», over 20 to 36 s «قالوا ضلوا», over 52 to
+68 s «من قبل شيئا», over 68 to 85 s «كذلك يضل الله الكافرين».
+
+Standing rule recorded with this entry: a repeat of an earlier ayah inside a file is recorded and left as it
+is. The only case treated as a defect is a real audio duplication, cross-correlation above 0.5 between a file's
+tail and the next file's head, which means the seam slid and the same passage plays twice.
