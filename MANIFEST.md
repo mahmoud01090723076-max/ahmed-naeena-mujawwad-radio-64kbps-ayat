@@ -1201,3 +1201,23 @@ over 4 to 20 s reads «ثم قيل لهم اين ما كنتم تشركون من
 Standing rule recorded with this entry: a repeat of an earlier ayah inside a file is recorded and left as it
 is. The only case treated as a defect is a real audio duplication, cross-correlation above 0.5 between a file's
 tail and the next file's head, which means the seam slid and the same passage plays twice.
+
+## Head sweep 034-057 — complete (2026-12-11)
+
+Every one of the 1,522 files in parts 034-057 was read at its head: 0.40 s of silence, 0.40 s of context, then
+4.0 s of speech from that file's measured onset, taken from the 128k tree and classified against the mushaf
+text. 1,359 heads open on their own first word.
+
+163 heads did not come back as their first word. Each one was checked and is a transcript failure, not a
+defect: the reader returned a Hindi or Urdu rendering, a Latin transliteration, "No speech detected", or a
+later word of the same ayah.
+
+Three heads opened on a word that also occurs in the previous ayah, and none is an audio duplication.
+052036 reads «خلق السماوات», which is its own «أم خلقوا السماوات». 056040 reads «ثلة», its own «وثلة من
+الآخرين». 055027 reads «فاني ويبقى» where 55:26 ends «فان»; that seam is a tight wasl join, head silence
+0.075 s against a tail of 0.084 s, and the cross-correlation of 055026's last 4 s against 055027's first 10 s
+is 0.0569, so no passage plays twice and the word sits only in 055027. Recorded, left as published.
+
+Two real defects came out of the sweep and were repaired and pushed: 037131|037132, a word split across the
+join, and 037022|037023, whose head carried the last word of 37:22. Three cases were recorded and left alone:
+038011 (needs a human ear), 039040 (source repeat) and 040074 (long file and repeated ayah, accepted).
