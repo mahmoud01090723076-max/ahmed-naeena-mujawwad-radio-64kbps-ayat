@@ -895,3 +895,97 @@ without the previous frames' bit reservoir. That region is room tone at -73 dB.
 Reads on the published result: 050011 ends on كذلك الخروج in both editions, so 50:11 is complete through
 الخروج; 050012 opens on كذبت قبلهم قوم نوح and its whole 18.169229 s reads كذبت قبلهم قوم نوح وأصحاب الرس وثمود,
 so 50:12 is whole and ends on ثمود.
+
+### Three boundaries dropped into intra-ayah word gaps: 052011|052012, 052022|052023, 053039|053040 (2026-12-11, both editions)
+
+Three seams in سورة الطور and سورة النجم sat inside a word rather than between two. In each the earlier file
+ended mid-phrase and the next file opened on the tail of a word, so the head of the successor reads as a
+fragment. All three are the same fault as 050: a boundary placed on a pause inside an ayah instead of on the
+pause that ends one. Each was moved to the end of the word that was being cut.
+
+Measured at 1 ms blocks on the published decode, local speech median -15 dB with a -60 dB floor, absolute
+levels given at each boundary.
+
+    052011|052012
+    old  052011  1,106,910 samples = 25.100000 s, voiced to its last sample
+         052012    728,312 samples = 16.515011 s, 57 ms of silence at its head
+         medians -30.73 and -31.17, thresholds -45.73 and -46.17
+    The published boundary fell 2.1 s into 052012, so للمكذبين, 52:11's last word, sat at the head of the
+    successor and 052011 ended on ويل. In 052012 the word ends at 2.100-2.112 s, the ل of الذين begins at
+    2.112-2.118, and there is no sub-threshold block anywhere in 1.85-2.90: the two words are separated by a
+    10 ms gap and nothing that measures as a pause.
+    cut 92,736 samples = 2.102449 s, in the gap after the word and before الذين
+    052011  1,106,910 +  92,736 = 1,199,646 = 27.202857 s
+    052012    728,312 -  92,736 =   635,576 = 14.412154 s
+    pair sum 1,835,222 samples = 41.615011 s, unchanged
+    boundary basis: the 10 ms grid point nearest the aligner's word end. No acoustic pause marks this seam,
+    so the placement is the aligner's, not a measured silence.
+    level either side of the new boundary: -35.1 dB then -29.7 dB
+
+    052022|052023
+    old  052022  1,995,966 samples = 45.260000 s
+         052023  1,047,816 samples = 23.760000 s, 106 ms of silence at its head
+         medians -31.07 and -26.30, thresholds -46.07 and -41.30
+    The boundary fell 1.78 s into 052023 inside يشتهون, the last word of 52:22, and 052022 ended inside the
+    same word. In 052023 the word ends at 1.780 s; one 1 ms block, 1.781-1.782, sits at -43.3 dB under the
+    -41.30 threshold; يتنازعون begins at 1.799-1.812. The gap is about 17 ms.
+    cut 78,912 samples = 1.789388 s
+    052022  1,995,966 + 78,912 = 2,074,878 = 47.049388 s
+    052023  1,047,816 - 78,912 =   968,904 = 21.970612 s
+    pair sum 3,043,782 samples = 69.020000 s, unchanged
+    boundary basis: the 10 ms grid point inside a 17 ms word gap whose only silence is a single 1 ms block at
+    -43.3 dB. That is the aligner's word end, not an acoustic pause.
+    level either side of the new boundary: -29.1 dB then -28.9 dB
+
+    053039|053040
+    old  053039    593,145 samples = 13.450000 s
+         053040    322,371 samples = 7.310000 s, 60 ms of head noise then speech
+         medians -28.44 and -30.55, thresholds -43.44 and -45.55
+    The boundary fell 1.68 s into 053040 inside سعى, which is why the head of the successor read as a garbled
+    fragment: it began on the second half of a word. 053039 holds -24 to -28 dB to 13.24 s and then decays
+    180 ms to -50.9 dB.
+    There is no acoustic marker at this seam. Between 1.55 and 1.85 s in 053040 the level bottoms at -22 to
+    -37 dB and spectral flux stays at 0.06-0.16; nothing in the audio separates the two words.
+    cut 74,304 samples = 1.684898 s
+    053039    593,145 + 74,304 =   667,449 = 15.134898 s
+    053040    322,371 - 74,304 =   248,067 =  5.625102 s
+    pair sum 915,516 samples = 20.760000 s, unchanged
+    boundary basis: stated plainly, this boundary is the aligner's, not an acoustic one. There is no pause
+    here to place it on and none was invented; the cut is the frame-grid point nearest the word boundary the
+    alignment gives.
+    level either side of the new boundary: -27.8 dB then -28.1 dB
+
+The decaying tail at the end of 053039 is the reciter's, not the encoder's. Its last 100 ms sit 13.3 dB below
+the 100 ms before it, where files in this tree that end in silence sit at -67 to -72 dB. He lets the last
+letter of سعى fall away and stops. That decay is what made the published head of 053040 look like a fade into
+nothing: the audio on both sides was one word, and the word is now whole at the end of 053039.
+
+Cut samples against the approved ones, all on the frame grid: 052012 +126 samples (2.9 ms), 052023 +414
+(9.4 ms), 053040 +216 (4.9 ms). A requested sample lands on a frame boundary only by accident; the grid in
+the 128k edition is decoded samples congruent to 576 modulo 1,152, and 64k is cut on the same grid.
+
+Both editions are frame splices of their own frames, not re-encodes and not a transcode of each other. Each
+keeps its published frames byte for byte and takes the successor's frames up to the cut, with the Xing/Info
+frame count, byte count, TOC and Lavc delay and padding rewritten. Both editions therefore land on identical
+sample counts. Verified on each: the pair sum is exact to the sample; the head file's published prefix is
+bit-identical to the old file; and the truncated file's first samples match the old audio to within 1,216,
+2,045 and 3,690 of 32,768 respectively, which is its first frame decoding without the previous frames' bit
+reservoir.
+
+Artifacts of the splices, stated as on 044 and 050: the join inserts encoder flush and priming between the two
+words, 1,314, 1,602 and 1,287 samples at the head of each append, which shows as a level dip of 8 to 13 dB in
+a single 10 ms block at the join, inside a word gap of 10 to 17 ms; and the corresponding 1,480, 1,080 and
+765 samples of silence are trimmed from the head of each successor so the pair sums stay exact.
+
+Reads on the published result, both editions. 052011 now ends on للمكذبين in both, so 52:11 is complete
+through its last word; 052012 opens on الذين هم في خوض يلعبون, 52:12 whole. Joined across the seam the pair
+reads مكذبين الذين هم في: one للمكذبين, one الذين, nothing repeated. 052022 now ends on ما يشتهون in both,
+52:22 complete; 052023 opens on يتنازعون فيها كأسا, so 52:23 begins at its first word. 053039 ends on
+إلا ما سعى, read joined with its successor as عسى وان سعيه (128k) and فان سعيه (64k), and 053040 opens on
+وأن سعيه سوف in both editions: one سعى, one سعيه, no repeat.
+
+Two reads did not come back and are recorded as unread rather than as evidence: a standalone clip of 052012's
+head at 128k (the 64k whole-file read and the joined read both give الذين هم في خوض يلعبون, and the two
+editions are spliced at the same sample), and the joined clip of 052022|052023, which the reader returned as
+no speech six times in both editions even though each side reads correctly on its own. 052023's head read
+يتنازعون فيها كأسا at 128k only after a 6 dB boost, and the 053039 tail read only inside the joined clip.
