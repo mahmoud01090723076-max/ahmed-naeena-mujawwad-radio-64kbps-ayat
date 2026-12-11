@@ -1167,3 +1167,18 @@ closing phrase of 39:39 as he begins 39:40.
 
 Nothing was cut or moved. 039039 is 31.655 s and 039040 is 29.465 s in both editions, as published. Reads:
 039039 over 23.5 to 28.6 s reads «سوف تعلمون»; 039040 over 3.0 to 12.5 s reads «فسوف تعلمون من يأتيه عذاب».
+
+## 038011 — open item: head needs a human ear (head sweep)
+
+The head sweep flagged 038011 because its opening words did not come back as 38:11's «جند ما هنالك مهزوم من
+الأحزاب». A 9.3 s window from 3.2 s read «يومئذ هنالك مهزوم»; a tight 3.02 s window from the first speech,
+with no context before it, read «yun tum» three times, and a 4.4 s window read a Hindi rendering. The words
+«هنالك مهزوم» come back consistently; «جند ما» does not.
+
+Measured, both editions: 038011 is 22.310 s, with 3.284 s of silence before its first word, speech 3.284 to
+17.671 s and 4.638 s of silence at the end. 038010 is 34.590 s, speech to 31.341 s, 3.249 s of tail silence.
+Cross-correlation of 038010's last 3.04 s against 038011's first 12 s peaks at 0.072, so no block moved between
+the two files, and the seam is an ordinary pause on both sides, not a tight join.
+
+No repair and no re-cut. Whether «جند ما» is in the audio cannot be settled by the transcript, so this head is
+recorded as needing a human ear. No master was pulled and no further attempts were made on it.
